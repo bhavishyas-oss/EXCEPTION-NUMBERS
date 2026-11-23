@@ -549,12 +549,172 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       font-size: 0.82rem;
       color: var(--fg-muted);
     }
     .meta-strip strong { color: var(--fg); font-weight: 600; }
 
+    /* ── Tab navigation ── */
+    .q-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .q-tabs::-webkit-scrollbar { display: none; }
+    .q-tab {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 12px 18px 10px;
+      border: none;
+      background: none;
+      color: var(--fg-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .q-tab::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: transparent;
+      transition: background 0.15s;
+    }
+    .q-tab:hover { color: var(--fg); }
+    .q-tab.active {
+      color: var(--nav);
+    }
+    .q-tab.active::after {
+      background: var(--nav);
+    }
+    .q-tab-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: var(--border);
+      color: var(--fg-muted);
+      letter-spacing: 0.02em;
+    }
+    .q-tab.active .q-tab-badge {
+      background: var(--accent-soft);
+      color: var(--nav);
+    }
+    .q-tab.tab-complete .q-tab-badge {
+      background: var(--nav);
+      color: var(--nav-text);
+    }
+
+    /* ── Tab panels ── */
+    .q-panel {
+      display: none;
+    }
+    .q-panel.active {
+      display: block;
+    }
+    .q-panel-header {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .q-panel-header::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--nav);
+      flex-shrink: 0;
+    }
+
+    /* ── Paired grid rows ── */
+    .q-pair-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .q-pair-row { grid-template-columns: 1fr; gap: 12px; }
+    }
+    .q-pair-row.single {
+      grid-template-columns: 1fr;
+      max-width: 50%;
+    }
+    @media (max-width: 600px) {
+      .q-pair-row.single { max-width: 100%; }
+    }
+    .q-field {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--nav);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-field.pending { border-left-color: var(--danger); }
+    .q-field.resolved { border-left-color: #1976D2; }
+    .q-field-tag {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .q-field.pending .q-field-tag { color: var(--danger); }
+    .q-field.resolved .q-field-tag { color: #1976D2; }
+    .q-field-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--fg);
+      line-height: 1.3;
+    }
+    .q-field .q-input {
+      font-variant-numeric: tabular-nums;
+    }
+    .q-pair-label {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: 4px;
+      margin-top: 8px;
+      padding-left: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .q-pair-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Legacy q-card for file upload only ── */
     .q-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -580,6 +740,16 @@
       margin-bottom: 10px;
     }
     .q-input { font-variant-numeric: tabular-nums; }
+
+    /* Dark-mode adjustments for field tags */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .q-field.pending .q-field-tag { color: #FF4D4D; }
+      :root:not([data-theme="light"]) .q-field.resolved .q-field-tag { color: #42A5F5; }
+      :root:not([data-theme="light"]) .q-field.resolved { border-left-color: #42A5F5; }
+    }
+    :root[data-theme="dark"] .q-field.pending .q-field-tag { color: #FF4D4D; }
+    :root[data-theme="dark"] .q-field.resolved .q-field-tag { color: #42A5F5; }
+    :root[data-theme="dark"] .q-field.resolved { border-left-color: #42A5F5; }
 
     /* ── File upload ── */
     .upload-zone {
@@ -786,6 +956,89 @@
     }
     .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: 0.4; }
     .empty-state p { font-size: 0.95rem; }
+
+    /* ── Data View Tabs ── */
+    .dv-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .dv-tabs::-webkit-scrollbar { display: none; }
+    .dv-tab {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 10px 16px 8px;
+      border: none;
+      background: none;
+      color: var(--fg-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: color 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .dv-tab::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: transparent;
+      transition: background 0.15s;
+    }
+    .dv-tab:hover { color: var(--fg); }
+    .dv-tab.active { color: var(--nav); }
+    .dv-tab.active::after { background: var(--nav); }
+    .dv-panel { display: none; }
+    .dv-panel.active { display: block; }
+    .dv-filter-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .dv-filter-row .field-group {
+      min-width: 150px;
+      flex: 1;
+    }
+    @media (max-width: 600px) {
+      .dv-filter-row .field-group { min-width: 100%; }
+    }
+    .dv-toggle-row {
+      display: flex;
+      gap: 0;
+      margin-bottom: 16px;
+    }
+    .dv-toggle-btn {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 20px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      color: var(--fg-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dv-toggle-btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+    .dv-toggle-btn:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; border-left: none; }
+    .dv-toggle-btn.active {
+      background: var(--nav);
+      color: var(--nav-text);
+      border-color: var(--nav);
+    }
 
     /* ── Config banner ── */
     .config-banner {
@@ -1133,9 +1386,15 @@
       <span><strong>POC:</strong> <span id="meta-poc">—</span></span>
       <span><strong>Date:</strong> <span id="meta-date">—</span></span>
     </div>
-    <div id="q-list"></div>
 
-    <div class="q-card">
+    <!-- Tab navigation -->
+    <div class="q-tabs" id="q-tabs"></div>
+
+    <!-- Tab panels (built by JS) -->
+    <div id="q-panels"></div>
+
+    <!-- File upload (moved into OVERALL tab by JS) -->
+    <div class="q-card" id="upload-card" style="margin-top:8px">
       <div class="q-number">Attachment</div>
       <div class="q-label">Attach Base File</div>
       <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
@@ -1158,77 +1417,161 @@
   <!-- PAGE: DATA VIEW -->
   <div id="page-data" class="page">
     <button class="back-btn" onclick="navigate('home')">&#8592; Home</button>
-
-    <!-- Filters -->
     <div class="form-card" style="max-width:none">
       <h2>Data View</h2>
-      <div class="data-controls">
-        <div class="field-group">
-          <label class="field-label" for="filter-dc">Site Name</label>
-          <select id="filter-dc" onchange="applyFilters()">
-            <option value="">All Sites</option>
-          </select>
+
+      <!-- Data View Tabs -->
+      <div class="dv-tabs" id="dv-tabs">
+        <button class="dv-tab active" data-dv="overall" onclick="switchDVTab('overall')">OVERALL VISIBILITY</button>
+        <button class="dv-tab" data-dv="site-region" onclick="switchDVTab('site-region')">SITE &amp; REGION-WISE</button>
+        <button class="dv-tab" data-dv="inbound" onclick="switchDVTab('inbound')">DoD/WoW INBOUND</button>
+        <button class="dv-tab" data-dv="resolving" onclick="switchDVTab('resolving')">DoD/WoW RESOLVING</button>
+      </div>
+
+      <!-- TAB 1: OVERALL VISIBILITY -->
+      <div class="dv-panel active" id="dv-panel-overall">
+        <div class="dv-filter-row">
+          <div class="field-group">
+            <label class="field-label">Week Number</label>
+            <select id="dv-ov-week" onchange="renderOverallChart()"><option value="">All Weeks</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Region</label>
+            <select id="dv-ov-region" onchange="renderOverallChart()"><option value="">All Regions</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Bucket</label>
+            <select id="dv-ov-bucket" onchange="renderOverallChart()"><option value="">All Buckets</option></select>
+          </div>
+          <div class="field-group" style="flex:0 0 auto">
+            <label class="field-label">&nbsp;</label>
+            <button class="btn btn-primary" onclick="loadFormData()">Load Data</button>
+          </div>
         </div>
-        <div class="field-group">
-          <label class="field-label" for="filter-date">Date</label>
-          <select id="filter-date" onchange="applyFilters()">
-            <option value="">All Dates</option>
-          </select>
-        </div>
-        <button class="btn btn-primary" onclick="loadData()">Load Data</button>
-      </div>
-    </div>
-
-    <!-- OVERALL PENDENCY -->
-    <div class="section-card">
-      <h3>Overall Pendency</h3>
-      <div class="kpi-row" id="kpi-pendency"></div>
-      <div class="chart-wrap"><canvas id="chart-pendency"></canvas></div>
-      <div class="placeholder-msg" id="pendency-empty">
-        <div class="placeholder-icon">&#128202;</div>
-        <p>Load data to view pendency chart</p>
-      </div>
-    </div>
-
-    <!-- PER DAY ENTRY -->
-    <div class="section-card">
-      <h3>Per Day Entry</h3>
-      <div class="placeholder-msg">
-        <div class="placeholder-icon">&#128196;</div>
-        <p>Logic pending — based on attached base file.<br>Entry counts will be derived from the base file uploaded in the throughput form.</p>
-      </div>
-    </div>
-
-    <!-- PER DAY RESOLVED -->
-    <div class="section-card">
-      <h3>Per Day Resolved</h3>
-      <div class="kpi-row" id="kpi-resolved"></div>
-      <div class="chart-wrap"><canvas id="chart-resolved"></canvas></div>
-      <div class="placeholder-msg" id="resolved-empty">
-        <div class="placeholder-icon">&#128202;</div>
-        <p>Load data to view resolved chart</p>
-      </div>
-    </div>
-
-    <!-- PER DAY ENTRY v/s RESOLVED -->
-    <div class="section-card">
-      <h3>Per Day Entry v/s Resolved</h3>
-      <div class="chart-wrap"><canvas id="chart-comparison"></canvas></div>
-      <div class="placeholder-msg" id="comparison-empty">
-        <div class="placeholder-icon">&#128202;</div>
-        <p>Load data to view entry v/s resolved comparison</p>
-      </div>
-    </div>
-
-    <!-- Raw Data Table -->
-    <div class="section-card">
-      <h3>Raw Data</h3>
-      <div id="data-container">
-        <div class="empty-state">
-          <div class="empty-icon">&#128202;</div>
-          <p>Click <strong>Load Data</strong> to fetch submitted entries.</p>
+        <div class="chart-wrap"><canvas id="chart-overall"></canvas></div>
+        <div class="placeholder-msg" id="overall-empty">
+          <div class="placeholder-icon">&#128202;</div>
+          <p>Click <strong>Load Data</strong> to view overall pending shipments across sites.</p>
         </div>
       </div>
+
+      <!-- TAB 2: SITE & REGION-WISE VISIBILITY -->
+      <div class="dv-panel" id="dv-panel-site-region">
+        <div class="dv-filter-row">
+          <div class="field-group">
+            <label class="field-label">Site</label>
+            <select id="dv-sr-site" onchange="renderSiteRegionChart()"><option value="">All Sites</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Region</label>
+            <select id="dv-sr-region" onchange="renderSiteRegionChart()"><option value="">All Regions</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Week Number</label>
+            <select id="dv-sr-week" onchange="renderSiteRegionChart()"><option value="">All Weeks</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Date From</label>
+            <input type="date" id="dv-sr-from" onchange="renderSiteRegionChart()">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Date To</label>
+            <input type="date" id="dv-sr-to" onchange="renderSiteRegionChart()">
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-site-region"></canvas></div>
+        <div class="placeholder-msg" id="site-region-empty">
+          <div class="placeholder-icon">&#128202;</div>
+          <p>Load data and select a site or region to view bucket-wise pending shipments.</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: DoD/WoW INBOUND TRENDS -->
+      <div class="dv-panel" id="dv-panel-inbound">
+        <div class="dv-filter-row">
+          <div class="field-group">
+            <label class="field-label">Site</label>
+            <select id="dv-in-site" onchange="renderTrendChart('inbound')"><option value="">All Sites</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Region</label>
+            <select id="dv-in-region" onchange="renderTrendChart('inbound')"><option value="">All Regions</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Bucket</label>
+            <select id="dv-in-bucket" onchange="renderTrendChart('inbound')"><option value="">All Buckets</option></select>
+          </div>
+        </div>
+        <div class="dv-toggle-row">
+          <button class="dv-toggle-btn active" id="dv-in-toggle-dod" onclick="toggleTrendMode('inbound','dod')">DoD</button>
+          <button class="dv-toggle-btn" id="dv-in-toggle-wow" onclick="toggleTrendMode('inbound','wow')">WoW</button>
+        </div>
+        <div id="dv-in-dod-filters" class="dv-filter-row">
+          <div class="field-group">
+            <label class="field-label">Date From</label>
+            <input type="date" id="dv-in-from" onchange="renderTrendChart('inbound')">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Date To</label>
+            <input type="date" id="dv-in-to" onchange="renderTrendChart('inbound')">
+          </div>
+        </div>
+        <div id="dv-in-wow-filters" class="dv-filter-row" style="display:none">
+          <div class="field-group">
+            <label class="field-label">Week Number</label>
+            <select id="dv-in-week" onchange="renderTrendChart('inbound')"><option value="">All Weeks</option></select>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-inbound"></canvas></div>
+        <div class="placeholder-msg" id="inbound-empty">
+          <div class="placeholder-icon">&#128202;</div>
+          <p>Load historical data to view inbound trends (from base file uploads).</p>
+        </div>
+      </div>
+
+      <!-- TAB 4: DoD/WoW RESOLVING TRENDS -->
+      <div class="dv-panel" id="dv-panel-resolving">
+        <div class="dv-filter-row">
+          <div class="field-group">
+            <label class="field-label">Site</label>
+            <select id="dv-re-site" onchange="renderTrendChart('resolving')"><option value="">All Sites</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Region</label>
+            <select id="dv-re-region" onchange="renderTrendChart('resolving')"><option value="">All Regions</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Bucket</label>
+            <select id="dv-re-bucket" onchange="renderTrendChart('resolving')"><option value="">All Buckets</option></select>
+          </div>
+        </div>
+        <div class="dv-toggle-row">
+          <button class="dv-toggle-btn active" id="dv-re-toggle-dod" onclick="toggleTrendMode('resolving','dod')">DoD</button>
+          <button class="dv-toggle-btn" id="dv-re-toggle-wow" onclick="toggleTrendMode('resolving','wow')">WoW</button>
+        </div>
+        <div id="dv-re-dod-filters" class="dv-filter-row">
+          <div class="field-group">
+            <label class="field-label">Date From</label>
+            <input type="date" id="dv-re-from" onchange="renderTrendChart('resolving')">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Date To</label>
+            <input type="date" id="dv-re-to" onchange="renderTrendChart('resolving')">
+          </div>
+        </div>
+        <div id="dv-re-wow-filters" class="dv-filter-row" style="display:none">
+          <div class="field-group">
+            <label class="field-label">Week Number</label>
+            <select id="dv-re-week" onchange="renderTrendChart('resolving')"><option value="">All Weeks</option></select>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-resolving"></canvas></div>
+        <div class="placeholder-msg" id="resolving-empty">
+          <div class="placeholder-icon">&#128202;</div>
+          <p>Load historical data to view resolving trends (from base file uploads).</p>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -1329,8 +1672,45 @@
 
     // ──────────────────────────────────────────────────────────
     // SET YOUR DEPLOYED APPS SCRIPT WEB APP URLs HERE
-    const SCRIPT_URL = "";
-    const POC_SCRIPT_URL = "";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwT0kNMbJJlnjEKgg9ZFcHrfwfqtHdrWgSSNU1ks5EXvcVT2Y7zb1-sWCCtOky3nAL98w/exec";
+    const POC_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy9D7ZYnsPZcKtISSi21m_V3i0-ZTCSl86LPqtJYHqqEbpATkE5Q9brLCiUXIsjS-vfA/exec";
+    const HIST_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxDMqEk6k-pc-kSvCnrjox9CPJj4ZWs1LLib1oTwQvS-sGuLsdHap0f0GjZl1lIb5haw/exec";
+
+    // ── DC → Region Mapping ──
+    const DC_REGION_MAP = {
+      "Ahmedabad DC":"North/West 2","Akola DC":"West","Aurangabad DC":"West",
+      "Bangalore BXD DC":"South","Bangalore DC":"South","Bhopal DC":"West",
+      "Bhubneshwar DC":"East","CCU_Large DC":"East","Chandigarh DC":"North",
+      "Chennai DC":"South","Coimbatore DC":"South","Dibrugarh DC":"East",
+      "Gorakhpur DC":"North","Guwahati DC":"East","Hubli DC":"South",
+      "Hyderabad DC":"East","Hyderabad REV DC":"East","Indore DC":"West",
+      "Jabalpur DC":"West","Jaipur DC":"North/West 2","Jammu DC":"North",
+      "Jodhpur DC":"West","Kanpur DC":"North","Karimnagar DC":"East",
+      "Kochi DC":"South","Kolkata 2 DC":"East","Kolkata DC":"East",
+      "Kolkata XD DC":"East","Kozhikode DC":"South","Lucknow DC":"North",
+      "Ludhiana DC":"North","Madurai DC":"South","Malda DC":"East",
+      "Moradabad DC":"North","Mumbai DC":"West","Mysore DC":"South",
+      "NCR Bamnoli DC":"NCR Region","NCR Bilaspur DC":"NCR Region",
+      "NCR Tauru DC":"NCR Region","Nagpur DC":"West","OneAMD DC":"North/West 2",
+      "OneNCR DC":"NCR Region","OneSRT DC":"North/West 2","Patna DC":"North",
+      "Pune DC":"West","Purnia DC":"East","Raipur DC":"West",
+      "Rajahmundry DC":"East","Ranchi DC":"East","Sagar DC":"West",
+      "Sambalpur DC":"East","Silchar DC":"East","Siliguri DC":"East",
+      "Srinagar DC":"North","Surat DC":"North/West 2","Trichy DC":"South",
+      "TwoNCR DC":"NCR Region","Udaipur DC":"West","Udupi DC":"South",
+      "Varanasi DC":"North","Vijayawada DC":"East","Visakhapatnam DC":"East"
+    };
+
+    // ── Bucket labels ──
+    const BUCKET_LIST = ["Orphan","HOV","Hazy","Damaged","Empty","Non API","RTO Marking","Lost & Delivered"];
+    const MOVED_TO_GA_MAP = {
+      "Orpahn Shipments":"Orphan","HOV Shipments":"HOV","Hazy Shipments":"Hazy",
+      "Damaged Shipments":"Damaged","Empty Shipments":"Empty",
+      "Non API Shipments":"Non API","RTO Marking":"RTO Marking",
+      "Delivered Shipment":"Lost & Delivered"
+    };
+
+    const REGION_LIST = [...new Set(Object.values(DC_REGION_MAP))].sort();
     // ──────────────────────────────────────────────────────────
 
     let selectedFile = null;
@@ -1527,37 +1907,179 @@
       } catch(e) {}
     }
 
-    // ── Build checklist + question cards ──
+    // ── Tab groups definition ──
+    var TAB_GROUPS = [
+      {
+        id: "overall",
+        label: "Overall",
+        icon: "📊",
+        heading: "Overall Shipment Summary",
+        rows: [
+          { type: "single", label: "Total Shipments Pending at Exception", qi: 0 },
+          { type: "single", label: "Total Number of Shipments Resolved", qi: 1 }
+        ]
+      },
+      {
+        id: "major-buckets",
+        label: "Major Buckets",
+        icon: "📦",
+        heading: "Major Buckets",
+        rows: [
+          { type: "pair", label: "Orphan Shipments", pending: 2, resolved: 3 },
+          { type: "pair", label: "HOV Shipments", pending: 4, resolved: 5 },
+          { type: "pair", label: "Hazy Shipments", pending: 6, resolved: 7 },
+          { type: "pair", label: "Damaged Shipments", pending: 8, resolved: 9 },
+          { type: "pair", label: "Empty Shipments", pending: 10, resolved: 11 },
+          { type: "pair", label: "Non API Shipments", pending: 13, resolved: 14 },
+          { type: "pair", label: "RTO Marking", pending: 16, resolved: 17 }
+        ]
+      },
+      {
+        id: "other-buckets",
+        label: "Other Buckets",
+        icon: "✅",
+        heading: "Other Buckets",
+        rows: [
+          { type: "single", label: "Lost and Delivered Shipments Pending", qi: 12 },
+          { type: "single", label: "Dock Manifests Resolved", qi: 15 }
+        ]
+      },
+      {
+        id: "manpower",
+        label: "Manpower",
+        icon: "👥",
+        heading: "Manpower Details",
+        rows: [
+          { type: "pair", label: "MP Count", items: [
+            { qi: 18, label: "Total MP Count" },
+            { qi: 19, label: "Total Off-Roll MP" }
+          ]},
+          { type: "pair", label: "MP Staffing", items: [
+            { qi: 20, label: "Total On-Roll MP" },
+            { qi: 21, label: "MP Requirement" }
+          ]}
+        ]
+      }
+    ];
+
+    // ── Build checklist + tabbed question panels ──
     (function buildQuestions() {
-      var container = document.getElementById("q-list");
+      var tabBar = document.getElementById("q-tabs");
+      var panelsWrap = document.getElementById("q-panels");
       var clGrid = document.getElementById("checklist-grid");
 
+      // Build checklist items for all questions
       QUESTIONS.forEach(function(q, i) {
-        // Question card
-        var card = document.createElement("div");
-        card.className = "q-card";
-        card.innerHTML =
-          '<div class="q-number">Question ' + (i + 1) + '</div>' +
-          '<div class="q-label">' + q + '</div>' +
-          '<input type="number" class="q-input" id="q-' + i + '" placeholder="Enter value" min="0">';
-        container.appendChild(card);
-
-        // Checklist item
         var cli = document.createElement("div");
         cli.className = "checklist-item";
         cli.id = "cl-" + i;
         cli.innerHTML = '<span class="cl-icon"></span><span class="cl-text">' + q + '</span>';
         clGrid.appendChild(cli);
       });
-
-      // File attachment checklist item
       var clFile = document.createElement("div");
       clFile.className = "checklist-item";
       clFile.id = "cl-file";
       clFile.innerHTML = '<span class="cl-icon"></span><span class="cl-text">Attach Base File</span>';
       clGrid.appendChild(clFile);
-
       updateChecklistProgress();
+
+      // Build tabs and panels
+      TAB_GROUPS.forEach(function(group, gi) {
+        // Tab button
+        var tab = document.createElement("button");
+        tab.className = "q-tab" + (gi === 0 ? " active" : "");
+        tab.setAttribute("data-tab", group.id);
+        tab.innerHTML = group.icon + ' ' + group.label + ' <span class="q-tab-badge" id="tab-badge-' + group.id + '">0/0</span>';
+        tab.addEventListener("click", function() { switchTab(group.id); });
+        tabBar.appendChild(tab);
+
+        // Panel
+        var panel = document.createElement("div");
+        panel.className = "q-panel" + (gi === 0 ? " active" : "");
+        panel.id = "panel-" + group.id;
+
+        var header = document.createElement("div");
+        header.className = "q-panel-header";
+        header.textContent = group.heading;
+        panel.appendChild(header);
+
+        // Build rows in this panel
+        group.rows.forEach(function(row) {
+          if (row.type === "pair" && row.pending !== undefined) {
+            // Pending/Resolved pair
+            var pairLabel = document.createElement("div");
+            pairLabel.className = "q-pair-label";
+            pairLabel.textContent = row.label;
+            panel.appendChild(pairLabel);
+
+            var grid = document.createElement("div");
+            grid.className = "q-pair-row";
+            grid.innerHTML =
+              '<div class="q-field pending">' +
+                '<div class="q-field-tag">⏳ Pending</div>' +
+                '<div class="q-field-label">' + QUESTIONS[row.pending] + '</div>' +
+                '<input type="number" class="q-input" id="q-' + row.pending + '" placeholder="Enter value" min="0">' +
+              '</div>' +
+              '<div class="q-field resolved">' +
+                '<div class="q-field-tag">✓ Resolved</div>' +
+                '<div class="q-field-label">' + QUESTIONS[row.resolved] + '</div>' +
+                '<input type="number" class="q-input" id="q-' + row.resolved + '" placeholder="Enter value" min="0">' +
+              '</div>';
+            panel.appendChild(grid);
+
+          } else if (row.type === "pair" && row.items) {
+            // Custom pair (for manpower)
+            var pairLabel2 = document.createElement("div");
+            pairLabel2.className = "q-pair-label";
+            pairLabel2.textContent = row.label;
+            panel.appendChild(pairLabel2);
+
+            var grid2 = document.createElement("div");
+            grid2.className = "q-pair-row";
+            grid2.innerHTML =
+              '<div class="q-field">' +
+                '<div class="q-field-tag">📋 Detail</div>' +
+                '<div class="q-field-label">' + row.items[0].label + '</div>' +
+                '<input type="number" class="q-input" id="q-' + row.items[0].qi + '" placeholder="Enter value" min="0">' +
+              '</div>' +
+              '<div class="q-field">' +
+                '<div class="q-field-tag">📋 Detail</div>' +
+                '<div class="q-field-label">' + row.items[1].label + '</div>' +
+                '<input type="number" class="q-input" id="q-' + row.items[1].qi + '" placeholder="Enter value" min="0">' +
+              '</div>';
+            panel.appendChild(grid2);
+
+          } else if (row.type === "single") {
+            // Single field
+            var pairLabel3 = document.createElement("div");
+            pairLabel3.className = "q-pair-label";
+            pairLabel3.textContent = row.label;
+            panel.appendChild(pairLabel3);
+
+            var grid3 = document.createElement("div");
+            grid3.className = "q-pair-row single";
+            grid3.innerHTML =
+              '<div class="q-field">' +
+                '<div class="q-field-tag">📋 Detail</div>' +
+                '<div class="q-field-label">' + QUESTIONS[row.qi] + '</div>' +
+                '<input type="number" class="q-input" id="q-' + row.qi + '" placeholder="Enter value" min="0">' +
+              '</div>';
+            panel.appendChild(grid3);
+          }
+        });
+
+        panelsWrap.appendChild(panel);
+      });
+
+      // Move file upload into the OVERALL tab panel
+      var overallPanel = document.getElementById("panel-overall");
+      var uploadCard = document.getElementById("upload-card");
+      if (overallPanel && uploadCard) {
+        overallPanel.appendChild(uploadCard);
+      }
+
+      // Update tab badges
+      updateTabBadges();
 
       // Wire live tracking + auto-save + Enter key navigation + submit check
       QUESTIONS.forEach(function(_, i) {
@@ -1566,23 +2088,75 @@
           updateChecklistItem(i, this.value.trim() !== "");
           saveDraft();
           checkSubmitReady();
+          updateTabBadges();
         });
-        // Enter key → jump to next question
         el.addEventListener("keydown", function(e) {
           if (e.key === "Enter") {
             e.preventDefault();
-            var next = document.getElementById("q-" + (i + 1));
-            if (next) {
-              next.focus();
-              next.scrollIntoView({ behavior: "smooth", block: "center" });
+            // Find next input across all panels
+            var allInputs = Array.from(document.querySelectorAll("#q-panels .q-input, #upload-zone"));
+            var idx = -1;
+            for (var k = 0; k < allInputs.length; k++) {
+              if (allInputs[k].id === "q-" + i) { idx = k; break; }
+            }
+            if (idx >= 0 && idx < allInputs.length - 1) {
+              var nextEl = allInputs[idx + 1];
+              // If next input is in a hidden panel, switch to its tab first
+              var nextPanel = nextEl.closest(".q-panel");
+              if (nextPanel && !nextPanel.classList.contains("active")) {
+                var panelId = nextPanel.id.replace("panel-", "");
+                switchTab(panelId);
+              }
+              setTimeout(function() {
+                nextEl.focus();
+                nextEl.scrollIntoView({ behavior: "smooth", block: "center" });
+              }, 50);
             } else {
-              // Last question → scroll to file upload
               document.getElementById("upload-zone").scrollIntoView({ behavior: "smooth", block: "center" });
             }
           }
         });
       });
     })();
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".q-tab").forEach(function(t) {
+        t.classList.toggle("active", t.getAttribute("data-tab") === tabId);
+      });
+      document.querySelectorAll(".q-panel").forEach(function(p) {
+        p.classList.toggle("active", p.id === "panel-" + tabId);
+      });
+      var activePanel = document.getElementById("panel-" + tabId);
+      if (activePanel) {
+        activePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function updateTabBadges() {
+      TAB_GROUPS.forEach(function(group) {
+        var qis = getTabQuestionIndices(group);
+        var filled = 0;
+        qis.forEach(function(qi) {
+          var el = document.getElementById("q-" + qi);
+          if (el && el.value.trim()) filled++;
+        });
+        var badge = document.getElementById("tab-badge-" + group.id);
+        if (badge) badge.textContent = filled + "/" + qis.length;
+        // Mark tab as complete
+        var tab = document.querySelector('.q-tab[data-tab="' + group.id + '"]');
+        if (tab) tab.classList.toggle("tab-complete", filled === qis.length && qis.length > 0);
+      });
+    }
+
+    function getTabQuestionIndices(group) {
+      var indices = [];
+      group.rows.forEach(function(row) {
+        if (row.pending !== undefined) { indices.push(row.pending); indices.push(row.resolved); }
+        else if (row.items) { row.items.forEach(function(item) { indices.push(item.qi); }); }
+        else if (row.qi !== undefined) { indices.push(row.qi); }
+      });
+      return indices;
+    }
 
     // ── Submit button lock/unlock ──
     function checkSubmitReady() {
@@ -1672,71 +2246,434 @@
       document.querySelectorAll(".page").forEach(function(p) { p.classList.remove("active"); });
       document.getElementById("page-" + page).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (page === "data") { populateFilterDC(); if (!allData.length && SCRIPT_URL) loadData(); }
+      if (page === "data") { initDataViewFilters(); if (!allData.length && SCRIPT_URL) loadFormData(); }
     }
 
-    // ── Chart bucket mappings ──
-    const PENDING_BUCKETS = [
-      { label: "Orphan", qi: 2 },
-      { label: "HOV", qi: 4 },
-      { label: "Hazy", qi: 6 },
-      { label: "Damaged", qi: 8 },
-      { label: "Empty", qi: 10 },
-      { label: "Lost & Del", qi: 12 },
-      { label: "Non API", qi: 13 },
-      { label: "RTO Marking", qi: 16 }
-    ];
-    const RESOLVED_BUCKETS = [
-      { label: "Orphan", qi: 3 },
-      { label: "HOV", qi: 5 },
-      { label: "Hazy", qi: 7 },
-      { label: "Damaged", qi: 9 },
-      { label: "Empty", qi: 11 },
-      { label: "Non API", qi: 14 },
-      { label: "Dock Manifests", qi: 15 },
-      { label: "RTO Marking", qi: 17 }
-    ];
-    const COMPARE_BUCKETS = [
-      { label: "Orphan", pqi: 2, rqi: 3 },
-      { label: "HOV", pqi: 4, rqi: 5 },
-      { label: "Hazy", pqi: 6, rqi: 7 },
-      { label: "Damaged", pqi: 8, rqi: 9 },
-      { label: "Empty", pqi: 10, rqi: 11 },
-      { label: "Non API", pqi: 13, rqi: 14 },
-      { label: "RTO Marking", pqi: 16, rqi: 17 }
-    ];
-
+    // ── Chart colors ──
     const CHART_COLORS = [
       "#008771","#D4D026","#005B4F","#5DADE2",
       "#BB8FCE","#E67E22","#76D7C4","#F7DC6F",
       "#85929E","#AED6F1"
     ];
 
-    let chartPendency = null, chartResolved = null, chartComparison = null;
+    // ── Data View state ──
+    let dvCharts = { overall: null, siteRegion: null, inbound: null, resolving: null };
+    let histData = []; // historical data from base file parsing
+    let dvCurrentTab = "overall";
+    let trendMode = { inbound: "dod", resolving: "dod" };
 
-    function populateFilterDC() {
-      var filter = document.getElementById("filter-dc");
-      if (filter.options.length > 1) return;
-      DC_LIST.forEach(function(dc) {
+    // ── Week number helper ──
+    function getWeekNumber(dateStr) {
+      var d = new Date(dateStr);
+      if (isNaN(d)) return null;
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7);
+      var week1 = new Date(d.getFullYear(), 0, 4);
+      return "W" + (1 + Math.round(((d - week1) / 86400000 - 3 + (week1.getDay() + 6) % 7) / 7));
+    }
+
+    function getChartTheme() {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
+        (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      return isDark ? {
+        gridColor: "rgba(255,255,255,0.08)",
+        textColor: "#999999",
+        tooltipBg: "#1A1A1A",
+        tooltipText: "#F5F5F5",
+        tooltipBorder: "#333333"
+      } : {
+        gridColor: "rgba(0,0,0,0.06)",
+        textColor: "#5F6368",
+        tooltipBg: "#FFFFFF",
+        tooltipText: "#1A1A1A",
+        tooltipBorder: "#DDE0DB"
+      };
+    }
+
+    function chartDefaults(showLegend) {
+      var t = getChartTheme();
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: !!showLegend,
+            position: "top",
+            labels: {
+              color: t.textColor,
+              font: { family: "'DM Sans', sans-serif", size: 12 },
+              boxWidth: 14, boxHeight: 14, borderRadius: 3, useBorderRadius: true, padding: 16
+            }
+          },
+          tooltip: {
+            backgroundColor: t.tooltipBg,
+            titleColor: t.tooltipText,
+            bodyColor: t.tooltipText,
+            borderColor: t.tooltipBorder,
+            borderWidth: 1,
+            cornerRadius: 6,
+            padding: 10,
+            titleFont: { family: "'Space Grotesk', sans-serif", weight: "600" },
+            bodyFont: { family: "'DM Sans', sans-serif" }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: t.textColor, font: { family: "'DM Sans', sans-serif", size: 11 }, maxRotation: 45 }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: t.gridColor },
+            ticks: { color: t.textColor, font: { family: "'DM Sans', sans-serif", size: 11 } }
+          }
+        }
+      };
+    }
+
+    // ── Data View: tab switching ──
+    function switchDVTab(tabId) {
+      dvCurrentTab = tabId;
+      document.querySelectorAll(".dv-tab").forEach(function(t) { t.classList.toggle("active", t.dataset.dv === tabId); });
+      document.querySelectorAll(".dv-panel").forEach(function(p) { p.classList.toggle("active", p.id === "dv-panel-" + tabId); });
+    }
+
+    // ── Populate dropdowns for data view ──
+    function populateSelect(id, items, placeholder) {
+      var sel = document.getElementById(id);
+      if (!sel) return;
+      var val = sel.value;
+      sel.innerHTML = '<option value="">' + (placeholder || "All") + '</option>';
+      items.forEach(function(item) {
         var opt = document.createElement("option");
-        opt.value = dc;
-        opt.textContent = dc;
-        filter.appendChild(opt);
+        opt.value = item;
+        opt.textContent = item;
+        sel.appendChild(opt);
+      });
+      if (val && items.indexOf(val) !== -1) sel.value = val;
+    }
+
+    function initDataViewFilters() {
+      // Populate site dropdowns across all tabs
+      var sites = DC_LIST.slice().sort();
+      ["dv-sr-site","dv-in-site","dv-re-site"].forEach(function(id) {
+        populateSelect(id, sites, "All Sites");
+      });
+
+      // Populate region dropdowns
+      ["dv-ov-region","dv-sr-region","dv-in-region","dv-re-region"].forEach(function(id) {
+        populateSelect(id, REGION_LIST, "All Regions");
+      });
+
+      // Populate bucket dropdowns
+      ["dv-ov-bucket","dv-in-bucket","dv-re-bucket"].forEach(function(id) {
+        populateSelect(id, BUCKET_LIST, "All Buckets");
+      });
+
+      // Populate week dropdowns from form data
+      if (allData.length) {
+        var weeks = Array.from(new Set(allData.map(function(r) {
+          return getWeekNumber(r[3]);
+        }).filter(Boolean))).sort();
+        ["dv-ov-week","dv-sr-week"].forEach(function(id) {
+          populateSelect(id, weeks, "All Weeks");
+        });
+      }
+
+      // Populate week dropdowns for trends from histData
+      if (histData.length) {
+        var hWeeks = Array.from(new Set(histData.map(function(r) { return r.week; }).filter(Boolean))).sort();
+        ["dv-in-week","dv-re-week"].forEach(function(id) {
+          populateSelect(id, hWeeks, "All Weeks");
+        });
+      }
+    }
+
+    // ── Toggle DoD / WoW ──
+    function toggleTrendMode(prefix, mode) {
+      trendMode[prefix] = mode;
+      document.getElementById("dv-" + (prefix === "inbound" ? "in" : "re") + "-toggle-dod").classList.toggle("active", mode === "dod");
+      document.getElementById("dv-" + (prefix === "inbound" ? "in" : "re") + "-toggle-wow").classList.toggle("active", mode === "wow");
+      var pre = prefix === "inbound" ? "in" : "re";
+      document.getElementById("dv-" + pre + "-dod-filters").style.display = mode === "dod" ? "flex" : "none";
+      document.getElementById("dv-" + pre + "-wow-filters").style.display = mode === "wow" ? "flex" : "none";
+      renderTrendChart(prefix);
+    }
+
+    // ── Load form submission data (Tabs 1 & 2) ──
+    async function loadFormData() {
+      if (!SCRIPT_URL) {
+        showToast("Apps Script URL not configured", true);
+        return;
+      }
+      showToast("Loading form data...");
+      try {
+        var res = await fetch(SCRIPT_URL + "?action=getData");
+        var json = await res.json();
+        allData = json.data || [];
+        initDataViewFilters();
+        renderOverallChart();
+        showToast("Data loaded — " + allData.length + " entries");
+      } catch (err) {
+        showToast("Failed to load data: " + err.message, true);
+      }
+
+      // Also try loading historical data
+      if (HIST_SCRIPT_URL) {
+        try {
+          var hRes = await fetch(HIST_SCRIPT_URL + "?action=getData");
+          var hJson = await hRes.json();
+          histData = (hJson.data || []).map(function(r) {
+            return { date: r[0], site: r[1], bucket: r[2], openCount: parseInt(r[3]) || 0, closedCount: parseInt(r[4]) || 0, week: r[5] || getWeekNumber(r[0]) };
+          });
+          initDataViewFilters();
+        } catch(e) { /* hist data optional */ }
+      }
+    }
+
+    // ──────────────────────────────────────────
+    // TAB 1: OVERALL VISIBILITY — bar chart
+    // Y = count, X = site name (pending shipments)
+    // ──────────────────────────────────────────
+    function renderOverallChart() {
+      var weekFilter = document.getElementById("dv-ov-week").value;
+      var regionFilter = document.getElementById("dv-ov-region").value;
+      var bucketFilter = document.getElementById("dv-ov-bucket").value;
+
+      // Filter form data
+      var filtered = allData.filter(function(r) {
+        if (weekFilter && getWeekNumber(r[3]) !== weekFilter) return false;
+        if (regionFilter) {
+          var dc = r[1];
+          if (DC_REGION_MAP[dc] !== regionFilter) return false;
+        }
+        return true;
+      });
+
+      var empty = document.getElementById("overall-empty");
+      var canvas = document.getElementById("chart-overall");
+      if (!filtered.length) {
+        empty.style.display = "block";
+        canvas.style.display = "none";
+        return;
+      }
+      empty.style.display = "none";
+      canvas.style.display = "block";
+
+      // Group by site → sum pending buckets
+      var siteMap = {};
+      filtered.forEach(function(row) {
+        var dc = row[1];
+        if (!siteMap[dc]) siteMap[dc] = 0;
+        if (bucketFilter) {
+          var qi = PENDING_QI[bucketFilter];
+          if (qi !== undefined) {
+            var v = parseFloat(row[qi + 4]);
+            if (!isNaN(v)) siteMap[dc] += v;
+          }
+        } else {
+          Object.keys(PENDING_QI).forEach(function(bk) {
+            var v = parseFloat(row[PENDING_QI[bk] + 4]);
+            if (!isNaN(v)) siteMap[dc] += v;
+          });
+        }
+      });
+
+      var labels = Object.keys(siteMap).sort();
+      var values = labels.map(function(s) { return siteMap[s]; });
+
+      if (dvCharts.overall) dvCharts.overall.destroy();
+      var opts = chartDefaults(false);
+      opts.scales.x.ticks.maxRotation = 90;
+      opts.scales.x.ticks.minRotation = 45;
+      dvCharts.overall = new Chart(canvas.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: bucketFilter || "All Buckets — Pending",
+            data: values,
+            backgroundColor: "#008771cc",
+            borderColor: "#008771",
+            borderWidth: 1.5,
+            borderRadius: 4,
+            maxBarThickness: 40
+          }]
+        },
+        options: opts
       });
     }
 
-    function populateFilterDates() {
-      var sel = document.getElementById("filter-date");
-      var currentVal = sel.value;
-      sel.innerHTML = '<option value="">All Dates</option>';
-      var dates = Array.from(new Set(allData.map(function(r) { return r[3]; }).filter(Boolean))).sort().reverse();
-      dates.forEach(function(d) {
-        var opt = document.createElement("option");
-        opt.value = d;
-        opt.textContent = d;
-        sel.appendChild(opt);
+    // ──────────────────────────────────────────
+    // TAB 2: SITE & REGION-WISE — line chart
+    // Y = count, X = bucket name
+    // ──────────────────────────────────────────
+    function renderSiteRegionChart() {
+      var siteFilter = document.getElementById("dv-sr-site").value;
+      var regionFilter = document.getElementById("dv-sr-region").value;
+      var weekFilter = document.getElementById("dv-sr-week").value;
+      var fromDate = document.getElementById("dv-sr-from").value;
+      var toDate = document.getElementById("dv-sr-to").value;
+
+      var filtered = allData.filter(function(r) {
+        if (siteFilter && r[1] !== siteFilter) return false;
+        if (regionFilter && DC_REGION_MAP[r[1]] !== regionFilter) return false;
+        if (weekFilter && getWeekNumber(r[3]) !== weekFilter) return false;
+        if (fromDate && r[3] < fromDate) return false;
+        if (toDate && r[3] > toDate) return false;
+        return true;
       });
-      if (currentVal && dates.indexOf(currentVal) !== -1) sel.value = currentVal;
+
+      var empty = document.getElementById("site-region-empty");
+      var canvas = document.getElementById("chart-site-region");
+      if (!filtered.length) {
+        empty.style.display = "block";
+        canvas.style.display = "none";
+        return;
+      }
+      empty.style.display = "none";
+      canvas.style.display = "block";
+
+      // Sum per bucket
+      var bucketVals = BUCKET_LIST.map(function(bk) {
+        var qi = PENDING_QI[bk];
+        if (qi === undefined) return 0;
+        var total = 0;
+        filtered.forEach(function(row) {
+          var v = parseFloat(row[qi + 4]);
+          if (!isNaN(v)) total += v;
+        });
+        return total;
+      });
+
+      if (dvCharts.siteRegion) dvCharts.siteRegion.destroy();
+      var opts = chartDefaults(false);
+      dvCharts.siteRegion = new Chart(canvas.getContext("2d"), {
+        type: "line",
+        data: {
+          labels: BUCKET_LIST,
+          datasets: [{
+            label: (siteFilter || regionFilter || "All") + " — Pending",
+            data: bucketVals,
+            borderColor: "#008771",
+            backgroundColor: "rgba(0,135,113,0.1)",
+            fill: true,
+            tension: 0.3,
+            pointRadius: 5,
+            pointBackgroundColor: "#008771",
+            borderWidth: 2
+          }]
+        },
+        options: opts
+      });
+    }
+
+    // ──────────────────────────────────────────
+    // TABS 3 & 4: DoD/WoW TRENDS — line chart
+    // Y = count, X = date or week
+    // ──────────────────────────────────────────
+    function renderTrendChart(prefix) {
+      var pre = prefix === "inbound" ? "in" : "re";
+      var mode = trendMode[prefix];
+      var siteFilter = document.getElementById("dv-" + pre + "-site").value;
+      var regionFilter = document.getElementById("dv-" + pre + "-region").value;
+      var bucketFilter = document.getElementById("dv-" + pre + "-bucket").value;
+
+      var source = histData.filter(function(r) {
+        if (siteFilter && r.site !== siteFilter) return false;
+        if (regionFilter && DC_REGION_MAP[r.site] !== regionFilter) return false;
+        if (bucketFilter && r.bucket !== bucketFilter) return false;
+        return true;
+      });
+
+      if (mode === "dod") {
+        var from = document.getElementById("dv-" + pre + "-from").value;
+        var to = document.getElementById("dv-" + pre + "-to").value;
+        if (from) source = source.filter(function(r) { return r.date >= from; });
+        if (to) source = source.filter(function(r) { return r.date <= to; });
+      } else {
+        var weekFilter = document.getElementById("dv-" + pre + "-week").value;
+        if (weekFilter) source = source.filter(function(r) { return r.week === weekFilter; });
+      }
+
+      var emptyEl = document.getElementById(prefix + "-empty");
+      var canvas = document.getElementById("chart-" + prefix);
+      if (!source.length) {
+        emptyEl.style.display = "block";
+        canvas.style.display = "none";
+        return;
+      }
+      emptyEl.style.display = "none";
+      canvas.style.display = "block";
+
+      // Determine value: inbound = openCount, resolving = closedCount
+      var valKey = prefix === "inbound" ? "openCount" : "closedCount";
+
+      if (mode === "dod") {
+        // Group by date
+        var dateMap = {};
+        source.forEach(function(r) {
+          if (!dateMap[r.date]) dateMap[r.date] = 0;
+          dateMap[r.date] += r[valKey];
+        });
+        var dates = Object.keys(dateMap).sort();
+        var vals = dates.map(function(d) { return dateMap[d]; });
+
+        var chartKey = prefix === "inbound" ? "inbound" : "resolving";
+        if (dvCharts[chartKey]) dvCharts[chartKey].destroy();
+        var opts = chartDefaults(false);
+        dvCharts[chartKey] = new Chart(canvas.getContext("2d"), {
+          type: "line",
+          data: {
+            labels: dates,
+            datasets: [{
+              label: (prefix === "inbound" ? "Inbound" : "Resolved") + " Count",
+              data: vals,
+              borderColor: prefix === "inbound" ? "#D4D026" : "#008771",
+              backgroundColor: prefix === "inbound" ? "rgba(212,208,38,0.1)" : "rgba(0,135,113,0.1)",
+              fill: true,
+              tension: 0.3,
+              pointRadius: 4,
+              pointBackgroundColor: prefix === "inbound" ? "#D4D026" : "#008771",
+              borderWidth: 2
+            }]
+          },
+          options: opts
+        });
+      } else {
+        // Group by week
+        var weekMap = {};
+        source.forEach(function(r) {
+          var w = r.week || getWeekNumber(r.date);
+          if (!w) return;
+          if (!weekMap[w]) weekMap[w] = 0;
+          weekMap[w] += r[valKey];
+        });
+        var weeks = Object.keys(weekMap).sort();
+        var wVals = weeks.map(function(w) { return weekMap[w]; });
+
+        var chartKey2 = prefix === "inbound" ? "inbound" : "resolving";
+        if (dvCharts[chartKey2]) dvCharts[chartKey2].destroy();
+        var opts2 = chartDefaults(false);
+        dvCharts[chartKey2] = new Chart(canvas.getContext("2d"), {
+          type: "line",
+          data: {
+            labels: weeks,
+            datasets: [{
+              label: (prefix === "inbound" ? "Inbound" : "Resolved") + " Count",
+              data: wVals,
+              borderColor: prefix === "inbound" ? "#D4D026" : "#008771",
+              backgroundColor: prefix === "inbound" ? "rgba(212,208,38,0.1)" : "rgba(0,135,113,0.1)",
+              fill: true,
+              tension: 0.3,
+              pointRadius: 4,
+              pointBackgroundColor: prefix === "inbound" ? "#D4D026" : "#008771",
+              borderWidth: 2
+            }]
+          },
+          options: opts2
+        });
+      }
     }
 
     function goToQuestions() {
@@ -1891,260 +2828,6 @@
       QUESTIONS.forEach(function(_, i) { document.getElementById("q-" + i).value = ""; });
       removeFile();
       navigate("home");
-    }
-
-    async function loadData() {
-      if (!SCRIPT_URL) {
-        showToast("Apps Script URL not configured", true);
-        return;
-      }
-      var container = document.getElementById("data-container");
-      container.innerHTML = '<div class="empty-state"><div class="spinner" style="border-color:var(--border);border-top-color:var(--nav);width:32px;height:32px"></div><p style="margin-top:16px">Loading data...</p></div>';
-
-      try {
-        var res = await fetch(SCRIPT_URL + "?action=getData");
-        var json = await res.json();
-        allData = json.data || [];
-        populateFilterDates();
-        applyFilters();
-      } catch (err) {
-        container.innerHTML = '<div class="empty-state"><p>Failed to load data. Check your Apps Script URL.</p></div>';
-      }
-    }
-
-    function applyFilters() {
-      var dcFilter = document.getElementById("filter-dc").value;
-      var dateFilter = document.getElementById("filter-date").value;
-      var filtered = allData;
-      if (dcFilter) filtered = filtered.filter(function(r) { return r[1] === dcFilter; });
-      if (dateFilter) filtered = filtered.filter(function(r) { return r[3] === dateFilter; });
-      renderCharts(filtered);
-      renderTable(filtered);
-    }
-
-    function sumBucketValues(data, buckets) {
-      return buckets.map(function(b) {
-        var total = 0;
-        data.forEach(function(row) {
-          var val = parseFloat(row[b.qi + 4]);
-          if (!isNaN(val)) total += val;
-        });
-        return total;
-      });
-    }
-
-    function getChartTheme() {
-      var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
-        (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      return isDark ? {
-        gridColor: "rgba(255,255,255,0.08)",
-        textColor: "#999999",
-        tooltipBg: "#1A1A1A",
-        tooltipText: "#F5F5F5",
-        tooltipBorder: "#333333"
-      } : {
-        gridColor: "rgba(0,0,0,0.06)",
-        textColor: "#5F6368",
-        tooltipBg: "#FFFFFF",
-        tooltipText: "#1A1A1A",
-        tooltipBorder: "#DDE0DB"
-      };
-    }
-
-    function chartDefaults() {
-      var t = getChartTheme();
-      return {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: t.tooltipBg,
-            titleColor: t.tooltipText,
-            bodyColor: t.tooltipText,
-            borderColor: t.tooltipBorder,
-            borderWidth: 1,
-            cornerRadius: 6,
-            padding: 10,
-            titleFont: { family: "'Space Grotesk', sans-serif", weight: "600" },
-            bodyFont: { family: "'DM Sans', sans-serif" }
-          }
-        },
-        scales: {
-          x: {
-            grid: { display: false },
-            ticks: { color: t.textColor, font: { family: "'DM Sans', sans-serif", size: 11 } }
-          },
-          y: {
-            beginAtZero: true,
-            grid: { color: t.gridColor },
-            ticks: { color: t.textColor, font: { family: "'DM Sans', sans-serif", size: 11 } }
-          }
-        }
-      };
-    }
-
-    function renderCharts(data) {
-      var hasData = data.length > 0;
-
-      // ── OVERALL PENDENCY ──
-      document.getElementById("pendency-empty").style.display = hasData ? "none" : "block";
-      document.getElementById("chart-pendency").style.display = hasData ? "block" : "none";
-      document.getElementById("kpi-pendency").style.display = hasData ? "flex" : "none";
-
-      if (hasData) {
-        var pendVals = sumBucketValues(data, PENDING_BUCKETS);
-        var pendLabels = PENDING_BUCKETS.map(function(b) { return b.label; });
-        var totalPending = 0;
-        data.forEach(function(r) { var v = parseFloat(r[4]); if (!isNaN(v)) totalPending += v; });
-
-        document.getElementById("kpi-pendency").innerHTML =
-          '<div class="kpi-card"><div class="kpi-value">' + totalPending.toLocaleString() + '</div><div class="kpi-label">Total Pending</div></div>' +
-          pendVals.map(function(v, i) {
-            return '<div class="kpi-card"><div class="kpi-value">' + v.toLocaleString() + '</div><div class="kpi-label">' + pendLabels[i] + '</div></div>';
-          }).join("");
-
-        if (chartPendency) chartPendency.destroy();
-        var ctx1 = document.getElementById("chart-pendency").getContext("2d");
-        var opts1 = chartDefaults();
-        chartPendency = new Chart(ctx1, {
-          type: "bar",
-          data: {
-            labels: pendLabels,
-            datasets: [{
-              label: "Pending",
-              data: pendVals,
-              backgroundColor: CHART_COLORS.slice(0, pendVals.length).map(function(c) { return c + "cc"; }),
-              borderColor: CHART_COLORS.slice(0, pendVals.length),
-              borderWidth: 1.5,
-              borderRadius: 4,
-              maxBarThickness: 56
-            }]
-          },
-          options: opts1
-        });
-      }
-
-      // ── PER DAY RESOLVED ──
-      document.getElementById("resolved-empty").style.display = hasData ? "none" : "block";
-      document.getElementById("chart-resolved").style.display = hasData ? "block" : "none";
-      document.getElementById("kpi-resolved").style.display = hasData ? "flex" : "none";
-
-      if (hasData) {
-        var resVals = sumBucketValues(data, RESOLVED_BUCKETS);
-        var resLabels = RESOLVED_BUCKETS.map(function(b) { return b.label; });
-        var totalResolved = 0;
-        data.forEach(function(r) { var v = parseFloat(r[5]); if (!isNaN(v)) totalResolved += v; });
-
-        document.getElementById("kpi-resolved").innerHTML =
-          '<div class="kpi-card"><div class="kpi-value">' + totalResolved.toLocaleString() + '</div><div class="kpi-label">Total Resolved</div></div>' +
-          resVals.map(function(v, i) {
-            return '<div class="kpi-card"><div class="kpi-value">' + v.toLocaleString() + '</div><div class="kpi-label">' + resLabels[i] + '</div></div>';
-          }).join("");
-
-        if (chartResolved) chartResolved.destroy();
-        var ctx2 = document.getElementById("chart-resolved").getContext("2d");
-        var opts2 = chartDefaults();
-        chartResolved = new Chart(ctx2, {
-          type: "bar",
-          data: {
-            labels: resLabels,
-            datasets: [{
-              label: "Resolved",
-              data: resVals,
-              backgroundColor: CHART_COLORS.slice(0, resVals.length).map(function(c) { return c + "cc"; }),
-              borderColor: CHART_COLORS.slice(0, resVals.length),
-              borderWidth: 1.5,
-              borderRadius: 4,
-              maxBarThickness: 56
-            }]
-          },
-          options: opts2
-        });
-      }
-
-      // ── ENTRY vs RESOLVED COMPARISON ──
-      document.getElementById("comparison-empty").style.display = hasData ? "none" : "block";
-      document.getElementById("chart-comparison").style.display = hasData ? "block" : "none";
-
-      if (hasData) {
-        var compLabels = COMPARE_BUCKETS.map(function(b) { return b.label; });
-        var compPending = COMPARE_BUCKETS.map(function(b) {
-          var sum = 0;
-          data.forEach(function(r) { var v = parseFloat(r[b.pqi + 4]); if (!isNaN(v)) sum += v; });
-          return sum;
-        });
-        var compResolved = COMPARE_BUCKETS.map(function(b) {
-          var sum = 0;
-          data.forEach(function(r) { var v = parseFloat(r[b.rqi + 4]); if (!isNaN(v)) sum += v; });
-          return sum;
-        });
-
-        if (chartComparison) chartComparison.destroy();
-        var ctx3 = document.getElementById("chart-comparison").getContext("2d");
-        var opts3 = chartDefaults();
-        opts3.plugins.legend = {
-          display: true,
-          position: "top",
-          labels: {
-            color: getChartTheme().textColor,
-            font: { family: "'DM Sans', sans-serif", size: 12 },
-            boxWidth: 14, boxHeight: 14, borderRadius: 3, useBorderRadius: true, padding: 16
-          }
-        };
-        chartComparison = new Chart(ctx3, {
-          type: "bar",
-          data: {
-            labels: compLabels,
-            datasets: [
-              {
-                label: "Pending (Entry)",
-                data: compPending,
-                backgroundColor: "#D4D026cc",
-                borderColor: "#D4D026",
-                borderWidth: 1.5,
-                borderRadius: 4,
-                maxBarThickness: 40
-              },
-              {
-                label: "Resolved",
-                data: compResolved,
-                backgroundColor: "#008771cc",
-                borderColor: "#008771",
-                borderWidth: 1.5,
-                borderRadius: 4,
-                maxBarThickness: 40
-              }
-            ]
-          },
-          options: opts3
-        });
-      }
-    }
-
-    function renderTable(data) {
-      var container = document.getElementById("data-container");
-      if (!data.length) {
-        container.innerHTML = '<div class="empty-state"><div class="empty-icon">&#128202;</div><p>No data found.</p></div>';
-        return;
-      }
-      var headers = ["Timestamp", "DC Name", "POC Name", "Date"].concat(QUESTIONS).concat(["Base File"]);
-      var html = '<div class="data-table-wrap"><table class="data-table"><thead><tr>';
-      headers.forEach(function(h) { html += "<th>" + h + "</th>"; });
-      html += "</tr></thead><tbody>";
-      data.forEach(function(row) {
-        html += "<tr>";
-        row.forEach(function(cell, ci) {
-          if (ci === row.length - 1 && cell && cell.startsWith && cell.startsWith("http")) {
-            html += '<td><a href="' + cell + '" target="_blank" rel="noopener" style="color:var(--nav)">View File</a></td>';
-          } else {
-            html += "<td>" + (cell != null ? cell : "") + "</td>";
-          }
-        });
-        html += "</tr>";
-      });
-      html += "</tbody></table></div>";
-      container.innerHTML = html;
     }
 
     function showToast(msg, isError) {
