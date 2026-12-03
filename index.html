@@ -2249,6 +2249,10 @@
       if (page === "data") { initDataViewFilters(); if (!allData.length && SCRIPT_URL) loadFormData(); }
     }
 
+    // ── Pending/Resolved bucket qi mappings (form submission data) ──
+    const PENDING_QI = { "Orphan":2, "HOV":4, "Hazy":6, "Damaged":8, "Empty":10, "Non API":13, "RTO Marking":16, "Lost & Delivered":12 };
+    const RESOLVED_QI = { "Orphan":3, "HOV":5, "Hazy":7, "Damaged":9, "Empty":11, "Non API":14, "RTO Marking":17, "Dock Manifests":15 };
+
     // ── Chart colors ──
     const CHART_COLORS = [
       "#008771","#D4D026","#005B4F","#5DADE2",
