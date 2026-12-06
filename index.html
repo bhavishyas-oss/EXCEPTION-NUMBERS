@@ -1147,126 +1147,178 @@
       border-top: 1px solid var(--border);
     }
     .es-download-row .field-group { flex: 1; min-width: 180px; }
-    /* Multi-select dropdown */
-    .ms-wrap { position: relative; z-index: 10; }
-    .ms-wrap.ms-open { z-index: 100; }
-    .ms-btn {
-      width: 100%;
-      padding: 8px 32px 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--fg);
-      font-size: 0.85rem;
-      text-align: left;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      appearance: none;
-      position: relative;
-    }
-    .ms-btn::after {
-      content: "▾";
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      opacity: 0.5;
-    }
-    .ms-btn:hover { border-color: var(--nav); }
-    .ms-backdrop {
+    /* Filter modal */
+    .fm-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 998;
+      background: rgba(0,0,0,0.6);
+      z-index: 9000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
     }
-    .ms-backdrop.open { display: block; }
-    .ms-panel {
-      display: none;
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      width: 280px;
-      max-height: 350px;
+    .fm-overlay.open { display: flex; }
+    .fm-modal {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 10px 32px rgba(0,0,0,0.35);
-      z-index: 1000;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 80vh;
+      display: flex;
       flex-direction: column;
-      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
     }
-    .ms-panel.open { display: flex; }
-    .ms-search {
-      padding: 8px;
+    .fm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border);
     }
-    .ms-search input {
+    .fm-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .fm-close {
+      background: none;
+      border: none;
+      color: var(--fg-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .fm-close:hover { color: var(--fg); }
+    .fm-body {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      flex: 1;
+      overflow: hidden;
+      min-height: 0;
+    }
+    @media (max-width: 700px) {
+      .fm-body { grid-template-columns: repeat(2, 1fr); }
+    }
+    .fm-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .fm-col:last-child { border-right: none; }
+    .fm-col-head {
+      padding: 10px 12px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--fg-muted);
+    }
+    .fm-col-search {
+      padding: 0 10px 8px;
+    }
+    .fm-col-search input {
       width: 100%;
-      padding: 7px 10px;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       background: var(--bg);
       color: var(--fg);
       box-sizing: border-box;
     }
-    .ms-toolbar {
+    .fm-col-toolbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 12px 6px;
+      font-size: 0.72rem;
+    }
+    .fm-col-toolbar a {
+      color: var(--nav);
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      margin-right: 8px;
+    }
+    .fm-col-toolbar a:hover { text-decoration: underline; }
+    .fm-col-toolbar .fm-cnt { color: var(--fg-muted); }
+    .fm-col-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0;
+    }
+    .fm-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--fg);
+    }
+    .fm-item:hover { background: rgba(0,135,113,0.08); }
+    .fm-item input[type="checkbox"] {
+      accent-color: var(--nav);
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .fm-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 5px 10px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.75rem;
-    }
-    .ms-toolbar .ms-links { display: flex; gap: 10px; }
-    .ms-toolbar .ms-links span {
-      cursor: pointer;
-      color: var(--nav);
-      font-weight: 600;
-    }
-    .ms-toolbar .ms-links span:hover { text-decoration: underline; }
-    .ms-toolbar .ms-count { color: var(--fg-muted); font-size: 0.72rem; }
-    .ms-list {
-      overflow-y: auto;
-      flex: 1;
-      padding: 4px 0;
-    }
-    .ms-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      cursor: pointer;
-      font-size: 0.82rem;
-      color: var(--fg);
-    }
-    .ms-item:hover { background: rgba(0,135,113,0.08); }
-    .ms-item input[type="checkbox"] {
-      accent-color: var(--nav);
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-    .ms-footer {
-      padding: 6px 8px;
+      padding: 12px 20px;
       border-top: 1px solid var(--border);
+      gap: 10px;
     }
-    .ms-footer button {
-      width: 100%;
-      padding: 7px 0;
+    .fm-footer .fm-summary {
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+    }
+    .fm-footer .fm-actions { display: flex; gap: 8px; }
+    .fm-footer button {
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    .fm-btn-clear {
+      background: transparent;
+      color: var(--fg-muted);
+      border: 1px solid var(--border) !important;
+    }
+    .fm-btn-clear:hover { color: var(--fg); border-color: var(--fg-muted) !important; }
+    .fm-btn-apply {
       background: var(--nav);
       color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
     }
-    .ms-footer button:hover { opacity: 0.9; }
+    .fm-btn-apply:hover { opacity: 0.9; }
+    /* Active filter chips */
+    .fm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .fm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0,135,113,0.12);
+      color: var(--nav);
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .fm-chip-x {
+      cursor: pointer;
+      opacity: 0.6;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .fm-chip-x:hover { opacity: 1; }
     .es-chip {
       display: inline-block;
       padding: 3px 10px;
@@ -1912,72 +1964,66 @@
         </div>
       </div>
 
-      <!-- Backdrop for multi-select panels -->
-      <div class="ms-backdrop" id="ms-backdrop" onclick="closeAllMsPanels()"></div>
-
       <!-- Filter & Download -->
       <div id="es-filter-section" style="display:none;margin-top:24px">
         <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:4px">Filter &amp; Download</h3>
-        <p style="color:var(--fg-muted);font-size:0.82rem;margin-bottom:8px">Filter by bucket, status, site — then preview or download as CSV</p>
-        <div class="es-download-row" style="border-top:none;padding-top:0;margin-top:8px">
-          <div class="field-group">
-            <label class="field-label">Moved to GA (Bucket)</label>
-            <div class="ms-wrap" id="ms-bucket">
-              <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-bucket')">All Buckets</button>
-              <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search buckets…" oninput="filterMsItems('ms-bucket',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-bucket');applyExceptionFilter('preview');event.preventDefault()}"></div>
-                <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-bucket')">Select All</span><span onclick="msClearAll('ms-bucket')">Clear</span></div><span class="ms-count"></span></div>
-                <div class="ms-list"></div>
-                <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-bucket')">Done</button></div>
-              </div>
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label">EXP Status</label>
-            <div class="ms-wrap" id="ms-status">
-              <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-status')">All Statuses</button>
-              <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search statuses…" oninput="filterMsItems('ms-status',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-status');applyExceptionFilter('preview');event.preventDefault()}"></div>
-                <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-status')">Select All</span><span onclick="msClearAll('ms-status')">Clear</span></div><span class="ms-count"></span></div>
-                <div class="ms-list"></div>
-                <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-status')">Done</button></div>
-              </div>
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label">DC / Site</label>
-            <div class="ms-wrap" id="ms-site">
-              <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-site')">All Sites</button>
-              <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search sites…" oninput="filterMsItems('ms-site',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-site');applyExceptionFilter('preview');event.preventDefault()}"></div>
-                <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-site')">Select All</span><span onclick="msClearAll('ms-site')">Clear</span></div><span class="ms-count"></span></div>
-                <div class="ms-list"></div>
-                <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-site')">Done</button></div>
-              </div>
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label">Region</label>
-            <div class="ms-wrap" id="ms-region">
-              <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-region')">All Regions</button>
-              <div class="ms-panel">
-                <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-region')">Select All</span><span onclick="msClearAll('ms-region')">Clear</span></div><span class="ms-count"></span></div>
-                <div class="ms-list"></div>
-                <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-region')">Done</button></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <p style="color:var(--fg-muted);font-size:0.82rem;margin-bottom:8px">Filter by bucket, status, site, region — then preview or download as CSV</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn btn-primary" onclick="openFilterModal()" style="display:inline-flex;align-items:center;gap:6px">
+            <span style="font-size:1.1rem">&#9881;</span> Set Filters
+          </button>
           <button class="btn btn-primary" onclick="applyExceptionFilter('preview')">Preview</button>
           <button class="btn btn-primary" onclick="applyExceptionFilter('download')">&#11015; Download CSV</button>
         </div>
+        <div class="fm-chips" id="fm-chips"></div>
         <div class="es-results-count" id="es-fl-count"></div>
         <div class="es-results-wrap" id="es-fl-results-wrap" style="display:none">
           <table class="es-results-table" id="es-fl-results-table">
             <thead id="es-fl-results-head"></thead>
             <tbody id="es-fl-results-body"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Filter Modal (fixed overlay) -->
+      <div class="fm-overlay" id="fm-overlay" onclick="if(event.target===this)closeFilterModal()">
+        <div class="fm-modal" onkeydown="if(event.key==='Enter'){applyFilterFromModal();event.preventDefault()}">
+          <div class="fm-header">
+            <h3>Set Filters</h3>
+            <button class="fm-close" onclick="closeFilterModal()">&times;</button>
+          </div>
+          <div class="fm-body">
+            <div class="fm-col" id="fm-col-bucket">
+              <div class="fm-col-head">Moved to GA (Bucket)</div>
+              <div class="fm-col-search"><input type="text" placeholder="Search…" oninput="filterFmItems('fm-col-bucket',this.value)"></div>
+              <div class="fm-col-toolbar"><div><a onclick="fmSelectAll('fm-col-bucket')">All</a><a onclick="fmClearAll('fm-col-bucket')">Clear</a></div><span class="fm-cnt"></span></div>
+              <div class="fm-col-list"></div>
+            </div>
+            <div class="fm-col" id="fm-col-status">
+              <div class="fm-col-head">EXP Status</div>
+              <div class="fm-col-search"><input type="text" placeholder="Search…" oninput="filterFmItems('fm-col-status',this.value)"></div>
+              <div class="fm-col-toolbar"><div><a onclick="fmSelectAll('fm-col-status')">All</a><a onclick="fmClearAll('fm-col-status')">Clear</a></div><span class="fm-cnt"></span></div>
+              <div class="fm-col-list"></div>
+            </div>
+            <div class="fm-col" id="fm-col-site">
+              <div class="fm-col-head">DC / Site</div>
+              <div class="fm-col-search"><input type="text" placeholder="Search…" oninput="filterFmItems('fm-col-site',this.value)"></div>
+              <div class="fm-col-toolbar"><div><a onclick="fmSelectAll('fm-col-site')">All</a><a onclick="fmClearAll('fm-col-site')">Clear</a></div><span class="fm-cnt"></span></div>
+              <div class="fm-col-list"></div>
+            </div>
+            <div class="fm-col" id="fm-col-region">
+              <div class="fm-col-head">Region</div>
+              <div class="fm-col-toolbar"><div><a onclick="fmSelectAll('fm-col-region')">All</a><a onclick="fmClearAll('fm-col-region')">Clear</a></div><span class="fm-cnt"></span></div>
+              <div class="fm-col-list"></div>
+            </div>
+          </div>
+          <div class="fm-footer">
+            <div class="fm-summary" id="fm-summary"></div>
+            <div class="fm-actions">
+              <button class="fm-btn-clear" onclick="fmClearAllFilters()">Clear All</button>
+              <button class="fm-btn-apply" onclick="applyFilterFromModal()">Apply Filters</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3518,11 +3564,11 @@
           regionSelect.innerHTML += '<option value="' + r + '">' + r + '</option>';
         });
 
-        // Populate multi-select filter dropdowns
-        populateMs("ms-bucket", esBucketList, "All Buckets");
-        populateMs("ms-status", esStatusList, "All Statuses");
-        populateMs("ms-site", esSiteList, "All Sites");
-        populateMs("ms-region", regionList, "All Regions");
+        // Populate filter modal columns
+        populateFmCol("fm-col-bucket", esBucketList);
+        populateFmCol("fm-col-status", esStatusList);
+        populateFmCol("fm-col-site", esSiteList);
+        populateFmCol("fm-col-region", regionList);
 
         // Update upload zone text
         var zone = document.getElementById("es-upload-zone");
@@ -3548,153 +3594,146 @@
       });
     }
 
-    // ── Multi-select dropdown helpers ──
-    function populateMs(wrapId, items, placeholder) {
-      var wrap = document.getElementById(wrapId);
-      var list = wrap.querySelector(".ms-list");
-      wrap._allItems = items;
-      wrap._placeholder = placeholder;
+    // ── Filter modal helpers ──
+    function populateFmCol(colId, items) {
+      var col = document.getElementById(colId);
+      var list = col.querySelector(".fm-col-list");
+      col._allItems = items;
       list.innerHTML = "";
       items.forEach(function(val) {
         var label = document.createElement("label");
-        label.className = "ms-item";
+        label.className = "fm-item";
         label.setAttribute("data-val", val);
         var cb = document.createElement("input");
         cb.type = "checkbox";
         cb.value = val;
-        cb.addEventListener("change", function() { updateMsBtn(wrapId); updateMsCount(wrapId); });
+        cb.addEventListener("change", function() { updateFmCount(colId); updateFmSummary(); });
         label.appendChild(cb);
         label.appendChild(document.createTextNode(val || "(blank)"));
         list.appendChild(label);
       });
-      updateMsBtn(wrapId);
-      updateMsCount(wrapId);
+      updateFmCount(colId);
     }
 
-    function toggleMsPanel(wrapId) {
-      var wrap = document.getElementById(wrapId);
-      var panel = wrap.querySelector(".ms-panel");
-      var isOpen = panel.classList.contains("open");
-      closeAllMsPanels();
-      if (!isOpen) {
-        panel.classList.add("open");
-        wrap.classList.add("ms-open");
-        document.getElementById("ms-backdrop").classList.add("open");
-        var searchInput = panel.querySelector(".ms-search input");
-        if (searchInput) setTimeout(function() { searchInput.focus(); }, 50);
-      }
+    function openFilterModal() {
+      document.getElementById("fm-overlay").classList.add("open");
+      updateFmSummary();
+      // Focus first search
+      var inp = document.querySelector("#fm-col-bucket .fm-col-search input");
+      if (inp) setTimeout(function() { inp.focus(); }, 80);
     }
 
-    function closeMsPanel(wrapId) {
-      var wrap = document.getElementById(wrapId);
-      var panel = wrap.querySelector(".ms-panel");
-      panel.classList.remove("open");
-      wrap.classList.remove("ms-open");
-      document.getElementById("ms-backdrop").classList.remove("open");
-      var searchInput = panel.querySelector(".ms-search input");
-      if (searchInput) { searchInput.value = ""; filterMsItems(wrapId, ""); }
-      updateMsBtn(wrapId);
+    function closeFilterModal() {
+      document.getElementById("fm-overlay").classList.remove("open");
     }
 
-    function closeAllMsPanels() {
-      document.querySelectorAll(".ms-wrap").forEach(function(w) {
-        w.classList.remove("ms-open");
-        var p = w.querySelector(".ms-panel");
-        if (p) p.classList.remove("open");
-      });
-      document.getElementById("ms-backdrop").classList.remove("open");
+    function applyFilterFromModal() {
+      closeFilterModal();
+      renderFilterChips();
+      applyExceptionFilter("preview");
     }
 
-    function filterMsItems(wrapId, query) {
-      var wrap = document.getElementById(wrapId);
-      var items = wrap.querySelectorAll(".ms-item");
+    function filterFmItems(colId, query) {
+      var col = document.getElementById(colId);
+      var items = col.querySelectorAll(".fm-item");
       var q = query.toLowerCase();
-      var visible = 0;
       items.forEach(function(item) {
         var val = item.getAttribute("data-val").toLowerCase();
-        var show = val.indexOf(q) !== -1;
-        item.style.display = show ? "" : "none";
-        if (show) visible++;
+        item.style.display = val.indexOf(q) !== -1 ? "" : "none";
       });
-      updateMsCount(wrapId);
     }
 
-    function msSelectAll(wrapId) {
-      var wrap = document.getElementById(wrapId);
-      wrap.querySelectorAll(".ms-item").forEach(function(item) {
-        if (item.style.display !== "none") {
-          item.querySelector("input").checked = true;
-        }
+    function fmSelectAll(colId) {
+      var col = document.getElementById(colId);
+      col.querySelectorAll(".fm-item").forEach(function(item) {
+        if (item.style.display !== "none") item.querySelector("input").checked = true;
       });
-      updateMsBtn(wrapId);
-      updateMsCount(wrapId);
+      updateFmCount(colId);
+      updateFmSummary();
     }
 
-    function msClearAll(wrapId) {
-      var wrap = document.getElementById(wrapId);
-      wrap.querySelectorAll(".ms-item input").forEach(function(cb) { cb.checked = false; });
-      updateMsBtn(wrapId);
-      updateMsCount(wrapId);
+    function fmClearAll(colId) {
+      var col = document.getElementById(colId);
+      col.querySelectorAll(".fm-item input").forEach(function(cb) { cb.checked = false; });
+      updateFmCount(colId);
+      updateFmSummary();
     }
 
-    function updateMsCount(wrapId) {
-      var wrap = document.getElementById(wrapId);
-      var countEl = wrap.querySelector(".ms-count");
-      if (!countEl) return;
-      var checked = wrap.querySelectorAll(".ms-item input:checked").length;
-      var total = wrap._allItems ? wrap._allItems.length : 0;
-      countEl.textContent = checked > 0 ? checked + " of " + total : total + " items";
+    function fmClearAllFilters() {
+      ["fm-col-bucket","fm-col-status","fm-col-site","fm-col-region"].forEach(function(id) { fmClearAll(id); });
     }
 
-    function updateMsBtn(wrapId) {
-      var wrap = document.getElementById(wrapId);
-      var btn = wrap.querySelector(".ms-btn");
-      var checked = wrap.querySelectorAll(".ms-item input:checked");
-      var total = wrap._allItems ? wrap._allItems.length : 0;
-      var placeholder = wrap._placeholder || "All";
-
-      if (checked.length === 0 || checked.length === total) {
-        btn.textContent = placeholder;
-      } else if (checked.length === 1) {
-        var val = checked[0].value || "(blank)";
-        btn.textContent = val.length > 24 ? val.substring(0, 22) + "…" : val;
-      } else {
-        btn.textContent = checked.length + " selected";
-      }
+    function updateFmCount(colId) {
+      var col = document.getElementById(colId);
+      var cnt = col.querySelector(".fm-cnt");
+      if (!cnt) return;
+      var checked = col.querySelectorAll(".fm-item input:checked").length;
+      var total = col._allItems ? col._allItems.length : 0;
+      cnt.textContent = checked > 0 ? checked + "/" + total : total + " items";
     }
 
-    function getMsSelected(wrapId) {
-      var wrap = document.getElementById(wrapId);
-      var checked = wrap.querySelectorAll(".ms-item input:checked");
-      var total = wrap._allItems ? wrap._allItems.length : 0;
-      if (checked.length === 0 || checked.length === total) return null; // means "all"
+    function updateFmSummary() {
+      var parts = [];
+      var ids = [["fm-col-bucket","Bucket"],["fm-col-status","Status"],["fm-col-site","Site"],["fm-col-region","Region"]];
+      ids.forEach(function(pair) {
+        var col = document.getElementById(pair[0]);
+        var n = col.querySelectorAll(".fm-item input:checked").length;
+        var t = col._allItems ? col._allItems.length : 0;
+        if (n > 0 && n < t) parts.push(n + " " + pair[1] + (n > 1 ? "s" : ""));
+      });
+      document.getElementById("fm-summary").textContent = parts.length ? parts.join(" · ") : "No filters set — showing all data";
+    }
+
+    function getFmSelected(colId) {
+      var col = document.getElementById(colId);
+      var checked = col.querySelectorAll(".fm-item input:checked");
+      var total = col._allItems ? col._allItems.length : 0;
+      if (checked.length === 0 || checked.length === total) return null;
       var vals = new Set();
       checked.forEach(function(cb) { vals.add(cb.value); });
       return vals;
     }
 
-    // Close panels on outside click
-    document.addEventListener("click", function(e) {
-      if (!e.target.closest(".ms-wrap")) {
-        closeAllMsPanels();
-      }
-    });
+    function renderFilterChips() {
+      var chipsEl = document.getElementById("fm-chips");
+      var html = "";
+      var ids = [["fm-col-bucket","Bucket"],["fm-col-status","Status"],["fm-col-site","Site"],["fm-col-region","Region"]];
+      ids.forEach(function(pair) {
+        var sel = getFmSelected(pair[0]);
+        if (!sel) return;
+        sel.forEach(function(v) {
+          html += '<span class="fm-chip">' + escapeHtml(v || "(blank)") + ' <span class="fm-chip-x" onclick="removeFmChip(\'' + pair[0] + '\',\'' + escapeHtml(v).replace(/'/g, "\\'") + '\')">&times;</span></span>';
+        });
+      });
+      chipsEl.innerHTML = html;
+    }
 
-    // Close panels on Escape
+    function removeFmChip(colId, val) {
+      var col = document.getElementById(colId);
+      col.querySelectorAll(".fm-item input").forEach(function(cb) {
+        if (cb.value === val) cb.checked = false;
+      });
+      updateFmCount(colId);
+      updateFmSummary();
+      renderFilterChips();
+      applyExceptionFilter("preview");
+    }
+
+    // Escape closes modal
     document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape") closeAllMsPanels();
+      if (e.key === "Escape") closeFilterModal();
     });
 
     function applyExceptionFilter(mode) {
       if (!esLoaded) { showToast("Upload a collated ZIP file first", true); return; }
 
-      var selBuckets = getMsSelected("ms-bucket");
-      var selStatuses = getMsSelected("ms-status");
-      var selSites = getMsSelected("ms-site");
-      var selRegions = getMsSelected("ms-region");
+      var selBuckets = getFmSelected("fm-col-bucket");
+      var selStatuses = getFmSelected("fm-col-status");
+      var selSites = getFmSelected("fm-col-site");
+      var selRegions = getFmSelected("fm-col-region");
 
       if (!selBuckets && !selStatuses && !selSites && !selRegions) {
-        showToast("Select at least one filter", true);
+        showToast("Select at least one filter via Set Filters", true);
         return;
       }
 
