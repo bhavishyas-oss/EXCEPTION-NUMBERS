@@ -1765,6 +1765,68 @@
         </div>
       </div>
 
+      <!-- Bulk AWB Lookup -->
+      <div id="es-bulk-section" style="display:none;margin-top:24px">
+        <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:4px">Bulk AWB Lookup</h3>
+        <p style="color:var(--fg-muted);font-size:0.82rem;margin-bottom:8px">Upload a CSV/Excel with AWB numbers — gets DC name, bucket, status, and more from the loaded base data</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+          <div class="field-group" style="flex:1;min-width:200px">
+            <label class="field-label">Upload AWB List (.csv or .xlsx)</label>
+            <input type="file" id="es-bulk-file" accept=".csv,.xlsx,.xls" style="padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-input);color:var(--fg);font-family:var(--font-body);font-size:0.9rem;width:100%">
+          </div>
+          <div class="field-group" style="flex:0 0 auto">
+            <label class="field-label">&nbsp;</label>
+            <button class="btn btn-primary" onclick="bulkAWBLookup()">Match &amp; Download</button>
+          </div>
+        </div>
+        <div class="es-status-bar" id="es-bulk-status">
+          <span id="es-bulk-status-text">Processing…</span>
+          <div class="es-progress"><div class="es-progress-fill" id="es-bulk-progress-fill"></div></div>
+        </div>
+        <div class="es-results-count" id="es-bulk-count"></div>
+        <div class="es-results-wrap" id="es-bulk-results-wrap" style="display:none">
+          <table class="es-results-table" id="es-bulk-results-table">
+            <thead id="es-bulk-results-head"></thead>
+            <tbody id="es-bulk-results-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Filter & Download -->
+      <div id="es-filter-section" style="display:none;margin-top:24px">
+        <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:4px">Filter &amp; Download</h3>
+        <p style="color:var(--fg-muted);font-size:0.82rem;margin-bottom:8px">Filter by bucket, status, site — then preview or download as CSV</p>
+        <div class="es-download-row" style="border-top:none;padding-top:0;margin-top:8px">
+          <div class="field-group">
+            <label class="field-label">Moved to GA (Bucket)</label>
+            <select id="es-fl-bucket"><option value="">All Buckets</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">EXP Status</label>
+            <select id="es-fl-status"><option value="">All Statuses</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">DC / Site</label>
+            <select id="es-fl-site"><option value="">All Sites</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Region</label>
+            <select id="es-fl-region" onchange="filterFlSites()"><option value="">All Regions</option></select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="applyExceptionFilter('preview')">Preview</button>
+          <button class="btn btn-primary" onclick="applyExceptionFilter('download')">&#11015; Download CSV</button>
+        </div>
+        <div class="es-results-count" id="es-fl-count"></div>
+        <div class="es-results-wrap" id="es-fl-results-wrap" style="display:none">
+          <table class="es-results-table" id="es-fl-results-table">
+            <thead id="es-fl-results-head"></thead>
+            <tbody id="es-fl-results-body"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Site-wise Download -->
       <div id="es-download-section" style="display:none">
         <div class="es-download-row">
@@ -1806,6 +1868,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script>
     // ──────────────────────────────────────────────────────────
     // THEME TOGGLE
@@ -1885,8 +1948,8 @@
     // ──────────────────────────────────────────────────────────
     // SET YOUR DEPLOYED APPS SCRIPT WEB APP URLs HERE
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwT0kNMbJJlnjEKgg9ZFcHrfwfqtHdrWgSSNU1ks5EXvcVT2Y7zb1-sWCCtOky3nAL98w/exec";
-    const POC_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy9D7ZYnsPZcKtISSi21m_V3i0-ZTCSl86LPqtJYHqqEbpATkE5Q9brLCiUXIsjS-vfA/exec";
-    const HIST_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxDMqEk6k-pc-kSvCnrjox9CPJj4ZWs1LLib1oTwQvS-sGuLsdHap0f0GjZl1lIb5haw/exec";
+    const POC_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy9D7ZYnsPZcktISSi21m_V3i0-ZTCS186LPqtJYHqqEbpATkE5Q9brLCiUXIsj5-vfA/exec";
+    const HIST_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxDMqEk6k-pc-kSvCnrjox9CPJj4ZWs1LLib1oTwQvS-sGuLsdHap0fOGjZ1l1Ib5haw/exec";
 
     // ── DC → Region Mapping ──
     const DC_REGION_MAP = {
@@ -3168,6 +3231,8 @@
     var esLoaded = false;
     var esSiteList = [];
     var esRegionMap = {}; // site → region from DC_REGION_MAP
+    var esBucketList = []; // unique MOVED TO GA values
+    var esStatusList = []; // unique EXP STATUS values
     var ES_HEADERS = [
       "SI NO","INBOUND DATE","EXCEPTION AREA LOCATION","EXP BARCODE",
       "AWB/ MANIFEST NO","MOVED TO GA","PENDING WITH","POC",
@@ -3228,6 +3293,8 @@
         var totalRows = 0;
         var siteSet = new Set();
         var regionSet = new Set();
+        var bucketSet = new Set();
+        var statusSet = new Set();
         var bucketCounts = {};
         var statusCounts = { open: 0, closed: 0, other: 0 };
 
@@ -3249,8 +3316,10 @@
             var region = DC_REGION_MAP[dc] || "Unknown";
             if (dc) { esRegionMap[dc] = region; regionSet.add(region); }
             var bucket = (row["MOVED TO GA"] || "").trim();
-            if (bucket) bucketCounts[bucket] = (bucketCounts[bucket] || 0) + 1;
-            var st = (row["EXP STATUS"] || "").trim().toLowerCase();
+            if (bucket) { bucketCounts[bucket] = (bucketCounts[bucket] || 0) + 1; bucketSet.add(bucket); }
+            var rawSt = (row["EXP STATUS"] || "").trim();
+            if (rawSt) statusSet.add(rawSt);
+            var st = rawSt.toLowerCase();
             if (st === "open") statusCounts.open++;
             else if (st === "closed" || st === "closed" || st === "connected") statusCounts.closed++;
             else statusCounts.other++;
@@ -3259,6 +3328,8 @@
 
         esSiteList = Array.from(siteSet).sort();
         var regionList = Array.from(regionSet).sort();
+        esBucketList = Array.from(bucketSet).sort();
+        esStatusList = Array.from(statusSet).sort();
         esLoaded = true;
 
         // Show summary
@@ -3276,6 +3347,8 @@
 
         // Show search & download sections
         document.getElementById("es-search-section").style.display = "block";
+        document.getElementById("es-bulk-section").style.display = "block";
+        document.getElementById("es-filter-section").style.display = "block";
         document.getElementById("es-download-section").style.display = "block";
 
         // Populate download dropdowns
@@ -3289,6 +3362,31 @@
         regionSelect.innerHTML = '<option value="">All Regions</option>';
         regionList.forEach(function(r) {
           regionSelect.innerHTML += '<option value="' + r + '">' + r + '</option>';
+        });
+
+        // Populate filter dropdowns
+        var flBucket = document.getElementById("es-fl-bucket");
+        flBucket.innerHTML = '<option value="">All Buckets</option>';
+        esBucketList.forEach(function(b) {
+          flBucket.innerHTML += '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>';
+        });
+
+        var flStatus = document.getElementById("es-fl-status");
+        flStatus.innerHTML = '<option value="">All Statuses</option>';
+        esStatusList.forEach(function(s) {
+          flStatus.innerHTML += '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>';
+        });
+
+        var flSite = document.getElementById("es-fl-site");
+        flSite.innerHTML = '<option value="">All Sites</option>';
+        esSiteList.forEach(function(s) {
+          flSite.innerHTML += '<option value="' + s + '">' + s + '</option>';
+        });
+
+        var flRegion = document.getElementById("es-fl-region");
+        flRegion.innerHTML = '<option value="">All Regions</option>';
+        regionList.forEach(function(r) {
+          flRegion.innerHTML += '<option value="' + r + '">' + r + '</option>';
         });
 
         // Update upload zone text
@@ -3313,6 +3411,118 @@
       filtered.forEach(function(s) {
         siteSelect.innerHTML += '<option value="' + s + '">' + s + '</option>';
       });
+    }
+
+    function filterFlSites() {
+      var region = document.getElementById("es-fl-region").value;
+      var flSite = document.getElementById("es-fl-site");
+      flSite.innerHTML = '<option value="">All Sites</option>';
+      var filtered = esSiteList.filter(function(s) {
+        if (!region) return true;
+        return esRegionMap[s] === region;
+      });
+      filtered.forEach(function(s) {
+        flSite.innerHTML += '<option value="' + s + '">' + s + '</option>';
+      });
+    }
+
+    function applyExceptionFilter(mode) {
+      if (!esLoaded) { showToast("Upload a collated ZIP file first", true); return; }
+
+      var selBucket = document.getElementById("es-fl-bucket").value;
+      var selStatus = document.getElementById("es-fl-status").value;
+      var selSite = document.getElementById("es-fl-site").value;
+      var selRegion = document.getElementById("es-fl-region").value;
+
+      if (!selBucket && !selStatus && !selSite && !selRegion) {
+        showToast("Select at least one filter", true);
+        return;
+      }
+
+      var results = [];
+      var fnames = Object.keys(esFiles);
+
+      for (var i = 0; i < fnames.length; i++) {
+        var parsed = Papa.parse(esFiles[fnames[i]], { header: true, skipEmptyLines: true });
+        for (var j = 0; j < parsed.data.length; j++) {
+          var row = parsed.data[j];
+          var dc = (row.dc || row["EXCEPTION AREA LOCATION"] || "").trim();
+          var bucket = (row["MOVED TO GA"] || "").trim();
+          var status = (row["EXP STATUS"] || "").trim();
+          var region = DC_REGION_MAP[dc] || "Unknown";
+
+          if (selBucket && bucket !== selBucket) continue;
+          if (selStatus && status !== selStatus) continue;
+          if (selSite && dc !== selSite) continue;
+          if (selRegion && region !== selRegion) continue;
+
+          results.push(row);
+        }
+      }
+
+      var countEl = document.getElementById("es-fl-count");
+
+      if (mode === "download") {
+        if (results.length === 0) {
+          showToast("No rows match the selected filters", true);
+          countEl.textContent = "0 rows matched";
+          return;
+        }
+        // Build CSV
+        var csvHeaders = ES_HEADERS;
+        var lines = [csvHeaders.join(",")];
+        results.forEach(function(row) {
+          var vals = csvHeaders.map(function(h) {
+            var v = (row[h] || "").toString().replace(/"/g, '""');
+            return '"' + v + '"';
+          });
+          lines.push(vals.join(","));
+        });
+        var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        var label = (selBucket || "all-buckets") + "_" + (selStatus || "all-status");
+        a.download = "filtered_" + label.replace(/\s+/g, "_") + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        countEl.textContent = results.length.toLocaleString() + " rows downloaded";
+        showToast("Downloaded " + results.length.toLocaleString() + " rows");
+        return;
+      }
+
+      // Preview mode
+      countEl.textContent = results.length.toLocaleString() + " rows matched" + (results.length > 500 ? " (showing first 500)" : "");
+
+      var wrap = document.getElementById("es-fl-results-wrap");
+      var thead = document.getElementById("es-fl-results-head");
+      var tbody = document.getElementById("es-fl-results-body");
+
+      if (results.length === 0) {
+        wrap.style.display = "none";
+        return;
+      }
+
+      thead.innerHTML = "<tr>" + ES_DISPLAY_HEADERS.map(function(h) { return "<th>" + h + "</th>"; }).join("") + "</tr>";
+      tbody.innerHTML = "";
+
+      var limit = Math.min(results.length, 500);
+      for (var k = 0; k < limit; k++) {
+        var row = results[k];
+        var cells = ES_DISPLAY_KEYS.map(function(key) {
+          var v = escapeHtml((row[key] || "").toString().trim());
+          if (key === "EXP STATUS") {
+            var stLow = v.toLowerCase();
+            if (stLow === "open") v = '<span class="es-chip es-chip-open">Open</span>';
+            else if (stLow === "closed" || stLow === "connected") v = '<span class="es-chip es-chip-closed">Closed</span>';
+          }
+          return "<td>" + v + "</td>";
+        });
+        tbody.innerHTML += "<tr>" + cells.join("") + "</tr>";
+      }
+      wrap.style.display = "block";
     }
 
     function searchException() {
@@ -3408,6 +3618,152 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast("Downloaded " + rows.length + " rows for " + site);
+    }
+
+    // ── Bulk AWB Lookup ──
+    async function bulkAWBLookup() {
+      var fileInput = document.getElementById("es-bulk-file");
+      if (!fileInput.files.length) { showToast("Select a CSV or Excel file with AWB numbers", true); return; }
+      if (!esLoaded) { showToast("Upload the collated ZIP first", true); return; }
+
+      var statusBar = document.getElementById("es-bulk-status");
+      var statusText = document.getElementById("es-bulk-status-text");
+      var progressFill = document.getElementById("es-bulk-progress-fill");
+      statusBar.classList.add("active");
+      statusText.textContent = "Reading file…";
+      progressFill.style.width = "10%";
+
+      try {
+        var file = fileInput.files[0];
+        var awbList = [];
+
+        if (file.name.endsWith(".csv") || file.name.endsWith(".tsv")) {
+          var text = await file.text();
+          var parsed = Papa.parse(text, { header: true, skipEmptyLines: true });
+          // Find the AWB column — look for common names
+          var awbCol = parsed.meta.fields.find(function(f) {
+            var fl = f.toLowerCase().trim();
+            return fl.indexOf("awb") !== -1 || fl.indexOf("manifest") !== -1 || fl.indexOf("waybill") !== -1 || fl.indexOf("barcode") !== -1 || fl === "id" || fl === "number";
+          }) || parsed.meta.fields[0]; // fallback to first column
+          awbList = parsed.data.map(function(r) { return (r[awbCol] || "").trim(); }).filter(Boolean);
+        } else {
+          // Excel file
+          var buf = await file.arrayBuffer();
+          var wb = XLSX.read(buf, { type: "array" });
+          var ws = wb.Sheets[wb.SheetNames[0]];
+          var rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+          if (rows.length) {
+            var cols = Object.keys(rows[0]);
+            var awbCol = cols.find(function(f) {
+              var fl = f.toLowerCase().trim();
+              return fl.indexOf("awb") !== -1 || fl.indexOf("manifest") !== -1 || fl.indexOf("waybill") !== -1 || fl.indexOf("barcode") !== -1;
+            }) || cols[0];
+            awbList = rows.map(function(r) { return String(r[awbCol] || "").trim(); }).filter(Boolean);
+          }
+        }
+
+        if (!awbList.length) {
+          showToast("No AWB numbers found in the file", true);
+          statusBar.classList.remove("active");
+          return;
+        }
+
+        statusText.textContent = "Matching " + awbList.length + " AWBs against base data…";
+        progressFill.style.width = "30%";
+
+        // Build a Set for fast lookup (case-insensitive)
+        var lookupSet = new Set(awbList.map(function(a) { return a.toLowerCase(); }));
+
+        // Scan all exception CSVs
+        var matched = [];
+        var fnames = Object.keys(esFiles);
+        for (var i = 0; i < fnames.length; i++) {
+          statusText.textContent = "Scanning " + fnames[i] + " (" + (i+1) + "/" + fnames.length + ")…";
+          progressFill.style.width = (30 + 50 * (i / fnames.length)) + "%";
+
+          var parsed = Papa.parse(esFiles[fnames[i]], { header: true, skipEmptyLines: true });
+          for (var j = 0; j < parsed.data.length; j++) {
+            var row = parsed.data[j];
+            var awb = (row["AWB/ MANIFEST NO"] || "").trim().toLowerCase();
+            var barcode = (row["EXP BARCODE"] || "").trim().toLowerCase();
+            if (lookupSet.has(awb) || lookupSet.has(barcode)) {
+              matched.push(row);
+            }
+          }
+        }
+
+        progressFill.style.width = "90%";
+
+        // Build enriched output: original AWB + matched fields
+        var bulkHeaders = ["AWB/ MANIFEST NO","dc","INBOUND DATE","MOVED TO GA","EXP STATUS","PENDING WITH","POC","CLOSURE ACTION","CLOSURE ACTION DATE","EXP BARCODE","age_in_days","age_group","Category_pending"];
+        var bulkDisplayHeaders = ["AWB / Manifest","DC","Inbound Date","Bucket (Moved to GA)","Status","Pending With","POC","Closure Action","Closure Date","Exp Barcode","Age (Days)","Age Group","Category"];
+
+        // Show results in table
+        var countEl = document.getElementById("es-bulk-count");
+        var wrapEl = document.getElementById("es-bulk-results-wrap");
+        var headEl = document.getElementById("es-bulk-results-head");
+        var bodyEl = document.getElementById("es-bulk-results-body");
+
+        var notFound = awbList.filter(function(a) {
+          var al = a.toLowerCase();
+          return !matched.some(function(m) {
+            return (m["AWB/ MANIFEST NO"] || "").trim().toLowerCase() === al ||
+                   (m["EXP BARCODE"] || "").trim().toLowerCase() === al;
+          });
+        });
+
+        countEl.innerHTML = "<strong>" + matched.length + "</strong> matched out of " + awbList.length + " AWBs" +
+          (notFound.length ? " &middot; <span style='color:var(--danger)'>" + notFound.length + " not found</span>" : "");
+
+        if (matched.length) {
+          wrapEl.style.display = "block";
+          headEl.innerHTML = "<tr>" + bulkDisplayHeaders.map(function(h) { return "<th>" + h + "</th>"; }).join("") + "</tr>";
+          bodyEl.innerHTML = matched.slice(0, 500).map(function(row) {
+            return "<tr>" + bulkHeaders.map(function(k) {
+              var val = (row[k] || "").trim();
+              if (k === "EXP STATUS") {
+                var st = val.toLowerCase();
+                if (st === "open") return '<td><span class="es-chip es-chip-open">Open</span></td>';
+                if (st === "closed" || st === "connected") return '<td><span class="es-chip es-chip-closed">Closed</span></td>';
+              }
+              return "<td>" + escapeHtml(val) + "</td>";
+            }).join("") + "</tr>";
+          }).join("");
+        } else {
+          wrapEl.style.display = "none";
+        }
+
+        // Auto-download enriched CSV with all matches + unmatched rows
+        var outputRows = matched.map(function(row) {
+          var out = {};
+          bulkHeaders.forEach(function(k) { out[k] = (row[k] || "").trim(); });
+          out["Match_Status"] = "Found";
+          return out;
+        });
+        notFound.forEach(function(awb) {
+          var out = { "AWB/ MANIFEST NO": awb, "Match_Status": "Not Found" };
+          bulkHeaders.slice(1).forEach(function(k) { out[k] = ""; });
+          outputRows.push(out);
+        });
+
+        var csvContent = Papa.unparse(outputRows, { columns: bulkHeaders.concat(["Match_Status"]) });
+        var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "bulk_awb_lookup_results.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        progressFill.style.width = "100%";
+        statusText.textContent = "Done — " + matched.length + " matched, " + notFound.length + " not found. CSV downloaded.";
+
+      } catch (err) {
+        showToast("Bulk lookup failed: " + err.message, true);
+        statusBar.classList.remove("active");
+      }
     }
 
     async function submitPOC() {
