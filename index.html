@@ -1040,6 +1040,146 @@
       border-color: var(--nav);
     }
 
+    /* ── Exception Search ── */
+    .es-upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      background: var(--bg-surface);
+    }
+    .es-upload-zone:hover, .es-upload-zone.dragover {
+      border-color: var(--nav);
+      background: var(--accent-soft);
+    }
+    .es-upload-zone .upload-icon { font-size: 2.4rem; margin-bottom: 8px; opacity: 0.5; }
+    .es-upload-zone .upload-label { font-weight: 600; color: var(--fg); margin-bottom: 4px; }
+    .es-upload-zone .upload-hint { font-size: 0.82rem; color: var(--fg-muted); }
+    .es-status-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      display: none;
+    }
+    .es-status-bar.active { display: block; }
+    .es-progress {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .es-progress-fill {
+      height: 100%;
+      background: var(--nav);
+      border-radius: 3px;
+      transition: width 0.3s;
+      width: 0%;
+    }
+    .es-search-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .es-search-box input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    .es-search-box input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(0,135,113,0.12);
+    }
+    .es-results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 12px;
+    }
+    .es-results-table th {
+      background: var(--nav);
+      color: var(--nav-text);
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .es-results-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .es-results-table tr:hover td { background: var(--accent-soft); }
+    .es-results-wrap {
+      max-height: 420px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+    }
+    .es-results-count {
+      font-size: 0.82rem;
+      color: var(--fg-muted);
+      margin-top: 8px;
+    }
+    .es-download-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .es-download-row .field-group { flex: 1; min-width: 180px; }
+    .es-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .es-chip-open { background: rgba(211,47,47,0.12); color: var(--danger); }
+    .es-chip-closed { background: rgba(0,135,113,0.12); color: var(--nav); }
+    .es-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .es-summary-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .es-summary-card .es-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--nav);
+    }
+    .es-summary-card .es-label {
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-top: 2px;
+    }
+
     /* ── Config banner ── */
     .config-banner {
       background: var(--accent-soft);
@@ -1289,6 +1429,17 @@
           </svg>
           <span class="home-btn-label">DATA VIEW</span>
           <div class="home-btn-desc">View and filter submitted data</div>
+        </button>
+        <button class="home-btn" onclick="navigate('exception')">
+          <svg class="home-btn-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="14" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M32 32l10 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="16" y="16" width="12" height="2.5" rx="1" fill="currentColor" opacity="0.3"/>
+            <rect x="16" y="21" width="8" height="2.5" rx="1" fill="currentColor" opacity="0.3"/>
+            <rect x="16" y="26" width="10" height="2.5" rx="1" fill="currentColor" opacity="0.3"/>
+          </svg>
+          <span class="home-btn-label">EXCEPTION SEARCH</span>
+          <div class="home-btn-desc">Search AWBs &amp; download site exception data</div>
         </button>
       </div>
     </div>
@@ -1575,6 +1726,65 @@
     </div>
   </div>
 
+  <!-- PAGE: EXCEPTION SEARCH -->
+  <div id="page-exception" class="page">
+    <button class="back-btn" onclick="navigate('home')">&#8592; Home</button>
+    <div class="form-card" style="max-width:none">
+      <h2>Exception Data Search</h2>
+      <p style="color:var(--fg-muted);font-size:0.88rem;margin-bottom:16px">Upload your collated exception ZIP file, then search any AWB or download site-wise data as CSV.</p>
+
+      <!-- Upload Zone -->
+      <div class="es-upload-zone" id="es-upload-zone" onclick="document.getElementById('es-file-input').click()">
+        <div class="upload-icon">&#128230;</div>
+        <div class="upload-label">Drop collated ZIP here or click to browse</div>
+        <div class="upload-hint">Accepts .zip containing region CSV files (e.g. south_combined_*.csv)</div>
+        <input type="file" id="es-file-input" accept=".zip" style="display:none" onchange="handleExceptionUpload(this.files[0])">
+      </div>
+      <div class="es-status-bar" id="es-status">
+        <span id="es-status-text">Processing…</span>
+        <div class="es-progress"><div class="es-progress-fill" id="es-progress-fill"></div></div>
+      </div>
+
+      <!-- Summary cards (shown after upload) -->
+      <div class="es-summary-grid" id="es-summary" style="display:none"></div>
+
+      <!-- AWB Search -->
+      <div id="es-search-section" style="display:none;margin-top:24px">
+        <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:4px">AWB / Barcode Search</h3>
+        <p style="color:var(--fg-muted);font-size:0.82rem;margin-bottom:8px">Search by AWB number, exception barcode, or partial match</p>
+        <div class="es-search-box">
+          <input type="text" id="es-search-input" placeholder="Enter AWB number or exception barcode…" onkeydown="if(event.key==='Enter') searchException()">
+          <button class="btn btn-primary" onclick="searchException()">Search</button>
+        </div>
+        <div class="es-results-count" id="es-results-count"></div>
+        <div class="es-results-wrap" id="es-results-wrap" style="display:none">
+          <table class="es-results-table" id="es-results-table">
+            <thead id="es-results-head"></thead>
+            <tbody id="es-results-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Site-wise Download -->
+      <div id="es-download-section" style="display:none">
+        <div class="es-download-row">
+          <div class="field-group">
+            <label class="field-label">Select DC / Site</label>
+            <select id="es-dl-site"><option value="">— Choose site —</option></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Region</label>
+            <select id="es-dl-region" onchange="filterEsDlSites()"><option value="">All Regions</option></select>
+          </div>
+          <div class="field-group" style="flex:0 0 auto">
+            <label class="field-label">&nbsp;</label>
+            <button class="btn btn-primary" onclick="downloadSiteCSV()">&#11015; Download CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="config-banner show" id="config-banner">
     <strong>Setup required:</strong> Deploy the Google Apps Script on your sheet and paste the web app URL into the <code>SCRIPT_URL</code> variable in this file. See the setup guide provided alongside this dashboard.
   </div>
@@ -1594,6 +1804,8 @@
   <div class="toast" id="toast"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script>
     // ──────────────────────────────────────────────────────────
     // THEME TOGGLE
@@ -1672,7 +1884,7 @@
 
     // ──────────────────────────────────────────────────────────
     // SET YOUR DEPLOYED APPS SCRIPT WEB APP URLs HERE
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwT0kNMbJJlnjEKgg9ZFcHrfwfqtHdrWgSSNU1ks5EXvcVT2Y7zb1-sWCCtOky3nAL98w/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwT0kNMbJJlnjEKgg9ZFcHrfwfqtHdrWgSSNU1ks5EXvcVT2Y7zb1-sWCCtOky3nAL98w/exec";";
     const POC_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy9D7ZYnsPZcKtISSi21m_V3i0-ZTCSl86LPqtJYHqqEbpATkE5Q9brLCiUXIsjS-vfA/exec";
     const HIST_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxDMqEk6k-pc-kSvCnrjox9CPJj4ZWs1LLib1oTwQvS-sGuLsdHap0f0GjZl1lIb5haw/exec";
 
@@ -2945,6 +3157,257 @@
       } else if (noMatch) {
         noMatch.remove();
       }
+    }
+
+    // ──────────────────────────────────────────────────────────
+    // EXCEPTION SEARCH — client-side ZIP/CSV processing
+    // ──────────────────────────────────────────────────────────
+
+    // Stored CSV blobs after extraction (key = filename)
+    var esFiles = {};
+    var esLoaded = false;
+    var esSiteList = [];
+    var esRegionMap = {}; // site → region from DC_REGION_MAP
+    var ES_HEADERS = [
+      "SI NO","INBOUND DATE","EXCEPTION AREA LOCATION","EXP BARCODE",
+      "AWB/ MANIFEST NO","MOVED TO GA","PENDING WITH","POC",
+      "SHIPMENT TYPE","EXP STATUS","CLOSURE ACTION","CLOSURE ACTION DATE",
+      "dc","age_in_days","age_group","Category_pending"
+    ];
+    var ES_DISPLAY_HEADERS = [
+      "DC","Inbound Date","AWB / Manifest","Exp Barcode",
+      "Bucket (Moved to GA)","Status","Pending With","POC",
+      "Closure Action","Closure Date","Age (Days)","Age Group"
+    ];
+    var ES_DISPLAY_KEYS = [
+      "dc","INBOUND DATE","AWB/ MANIFEST NO","EXP BARCODE",
+      "MOVED TO GA","EXP STATUS","PENDING WITH","POC",
+      "CLOSURE ACTION","CLOSURE ACTION DATE","age_in_days","age_group"
+    ];
+
+    // Drag & drop for upload zone
+    (function() {
+      var zone = document.getElementById("es-upload-zone");
+      if (!zone) return;
+      ["dragenter","dragover"].forEach(function(evt) {
+        zone.addEventListener(evt, function(e) { e.preventDefault(); zone.classList.add("dragover"); });
+      });
+      ["dragleave","drop"].forEach(function(evt) {
+        zone.addEventListener(evt, function(e) { e.preventDefault(); zone.classList.remove("dragover"); });
+      });
+      zone.addEventListener("drop", function(e) {
+        var file = e.dataTransfer.files[0];
+        if (file && file.name.endsWith(".zip")) handleExceptionUpload(file);
+        else showToast("Please upload a .zip file", true);
+      });
+    })();
+
+    async function handleExceptionUpload(file) {
+      if (!file) return;
+      var statusBar = document.getElementById("es-status");
+      var statusText = document.getElementById("es-status-text");
+      var progressFill = document.getElementById("es-progress-fill");
+      statusBar.classList.add("active");
+      statusText.textContent = "Reading ZIP file…";
+      progressFill.style.width = "10%";
+      esFiles = {};
+      esSiteList = [];
+
+      try {
+        var zip = await JSZip.loadAsync(file);
+        var csvFiles = Object.keys(zip.files).filter(function(n) {
+          return n.endsWith(".csv") && !n.startsWith("__MACOSX");
+        });
+
+        if (!csvFiles.length) {
+          showToast("No CSV files found in ZIP", true);
+          statusBar.classList.remove("active");
+          return;
+        }
+
+        var totalRows = 0;
+        var siteSet = new Set();
+        var regionSet = new Set();
+        var bucketCounts = {};
+        var statusCounts = { open: 0, closed: 0, other: 0 };
+
+        for (var i = 0; i < csvFiles.length; i++) {
+          var fname = csvFiles[i];
+          statusText.textContent = "Extracting " + fname + " (" + (i+1) + "/" + csvFiles.length + ")…";
+          progressFill.style.width = (10 + 70 * (i / csvFiles.length)) + "%";
+
+          var csvText = await zip.files[fname].async("string");
+          esFiles[fname] = csvText;
+
+          // Quick parse for stats
+          var parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true, preview: 0 });
+          totalRows += parsed.data.length;
+
+          parsed.data.forEach(function(row) {
+            var dc = (row.dc || row["EXCEPTION AREA LOCATION"] || "").trim();
+            if (dc) siteSet.add(dc);
+            var region = DC_REGION_MAP[dc] || "Unknown";
+            if (dc) { esRegionMap[dc] = region; regionSet.add(region); }
+            var bucket = (row["MOVED TO GA"] || "").trim();
+            if (bucket) bucketCounts[bucket] = (bucketCounts[bucket] || 0) + 1;
+            var st = (row["EXP STATUS"] || "").trim().toLowerCase();
+            if (st === "open") statusCounts.open++;
+            else if (st === "closed" || st === "closed" || st === "connected") statusCounts.closed++;
+            else statusCounts.other++;
+          });
+        }
+
+        esSiteList = Array.from(siteSet).sort();
+        var regionList = Array.from(regionSet).sort();
+        esLoaded = true;
+
+        // Show summary
+        progressFill.style.width = "100%";
+        statusText.textContent = "Loaded " + totalRows.toLocaleString() + " rows from " + csvFiles.length + " files • " + esSiteList.length + " sites";
+
+        var summaryEl = document.getElementById("es-summary");
+        summaryEl.style.display = "grid";
+        summaryEl.innerHTML =
+          '<div class="es-summary-card"><div class="es-num">' + totalRows.toLocaleString() + '</div><div class="es-label">Total Rows</div></div>' +
+          '<div class="es-summary-card"><div class="es-num">' + csvFiles.length + '</div><div class="es-label">Region Files</div></div>' +
+          '<div class="es-summary-card"><div class="es-num">' + esSiteList.length + '</div><div class="es-label">Sites / DCs</div></div>' +
+          '<div class="es-summary-card"><div class="es-num" style="color:var(--danger)">' + statusCounts.open.toLocaleString() + '</div><div class="es-label">Open</div></div>' +
+          '<div class="es-summary-card"><div class="es-num">' + statusCounts.closed.toLocaleString() + '</div><div class="es-label">Closed</div></div>';
+
+        // Show search & download sections
+        document.getElementById("es-search-section").style.display = "block";
+        document.getElementById("es-download-section").style.display = "block";
+
+        // Populate download dropdowns
+        var siteSelect = document.getElementById("es-dl-site");
+        siteSelect.innerHTML = '<option value="">— Choose site —</option>';
+        esSiteList.forEach(function(s) {
+          siteSelect.innerHTML += '<option value="' + s + '">' + s + '</option>';
+        });
+
+        var regionSelect = document.getElementById("es-dl-region");
+        regionSelect.innerHTML = '<option value="">All Regions</option>';
+        regionList.forEach(function(r) {
+          regionSelect.innerHTML += '<option value="' + r + '">' + r + '</option>';
+        });
+
+        // Update upload zone text
+        var zone = document.getElementById("es-upload-zone");
+        zone.querySelector(".upload-label").textContent = "✓ " + file.name + " loaded";
+        zone.querySelector(".upload-hint").textContent = "Click to replace with a different file";
+
+      } catch (err) {
+        showToast("Failed to process ZIP: " + err.message, true);
+        statusBar.classList.remove("active");
+      }
+    }
+
+    function filterEsDlSites() {
+      var region = document.getElementById("es-dl-region").value;
+      var siteSelect = document.getElementById("es-dl-site");
+      siteSelect.innerHTML = '<option value="">— Choose site —</option>';
+      var filtered = esSiteList.filter(function(s) {
+        if (!region) return true;
+        return esRegionMap[s] === region;
+      });
+      filtered.forEach(function(s) {
+        siteSelect.innerHTML += '<option value="' + s + '">' + s + '</option>';
+      });
+    }
+
+    function searchException() {
+      var query = document.getElementById("es-search-input").value.trim();
+      if (!query) { showToast("Enter an AWB number or barcode to search", true); return; }
+      if (!esLoaded) { showToast("Upload a collated ZIP file first", true); return; }
+
+      var results = [];
+      var queryLower = query.toLowerCase();
+      var fnames = Object.keys(esFiles);
+
+      for (var i = 0; i < fnames.length; i++) {
+        var parsed = Papa.parse(esFiles[fnames[i]], { header: true, skipEmptyLines: true });
+        for (var j = 0; j < parsed.data.length; j++) {
+          var row = parsed.data[j];
+          var awb = (row["AWB/ MANIFEST NO"] || "").toLowerCase();
+          var barcode = (row["EXP BARCODE"] || "").toLowerCase();
+          if (awb.indexOf(queryLower) !== -1 || barcode.indexOf(queryLower) !== -1) {
+            results.push(row);
+            if (results.length >= 500) break; // cap results
+          }
+        }
+        if (results.length >= 500) break;
+      }
+
+      // Render results
+      var countEl = document.getElementById("es-results-count");
+      var wrapEl = document.getElementById("es-results-wrap");
+      var headEl = document.getElementById("es-results-head");
+      var bodyEl = document.getElementById("es-results-body");
+
+      if (!results.length) {
+        countEl.textContent = "No matches found for \"" + query + "\"";
+        wrapEl.style.display = "none";
+        return;
+      }
+
+      countEl.textContent = results.length + (results.length >= 500 ? "+" : "") + " match" + (results.length !== 1 ? "es" : "") + " found";
+      wrapEl.style.display = "block";
+
+      headEl.innerHTML = "<tr>" + ES_DISPLAY_HEADERS.map(function(h) { return "<th>" + h + "</th>"; }).join("") + "</tr>";
+      bodyEl.innerHTML = results.map(function(row) {
+        return "<tr>" + ES_DISPLAY_KEYS.map(function(k) {
+          var val = (row[k] || "").trim();
+          if (k === "EXP STATUS") {
+            var st = val.toLowerCase();
+            if (st === "open") return '<td><span class="es-chip es-chip-open">Open</span></td>';
+            if (st === "closed" || st === "closed" || st === "connected") return '<td><span class="es-chip es-chip-closed">Closed</span></td>';
+          }
+          return "<td>" + escapeHtml(val) + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      var div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function downloadSiteCSV() {
+      var site = document.getElementById("es-dl-site").value;
+      if (!site) { showToast("Select a site to download", true); return; }
+      if (!esLoaded) { showToast("Upload a collated ZIP file first", true); return; }
+
+      var rows = [];
+      var headerRow = null;
+      var fnames = Object.keys(esFiles);
+
+      for (var i = 0; i < fnames.length; i++) {
+        var parsed = Papa.parse(esFiles[fnames[i]], { header: true, skipEmptyLines: true });
+        if (!headerRow && parsed.meta.fields) headerRow = parsed.meta.fields;
+        for (var j = 0; j < parsed.data.length; j++) {
+          var dc = (parsed.data[j].dc || parsed.data[j]["EXCEPTION AREA LOCATION"] || "").trim();
+          if (dc === site) rows.push(parsed.data[j]);
+        }
+      }
+
+      if (!rows.length) {
+        showToast("No data found for " + site, true);
+        return;
+      }
+
+      // Build CSV
+      var csvContent = Papa.unparse(rows, { columns: headerRow });
+      var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = site.replace(/\s+/g, "_") + "_exception_data.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded " + rows.length + " rows for " + site);
     }
 
     async function submitPOC() {
