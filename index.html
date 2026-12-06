@@ -1148,7 +1148,8 @@
     }
     .es-download-row .field-group { flex: 1; min-width: 180px; }
     /* Multi-select dropdown */
-    .ms-wrap { position: relative; }
+    .ms-wrap { position: relative; z-index: 10; }
+    .ms-wrap.ms-open { z-index: 100; }
     .ms-btn {
       width: 100%;
       padding: 8px 32px 8px 10px;
@@ -1180,13 +1181,13 @@
       position: absolute;
       top: calc(100% + 4px);
       left: 0;
-      width: 260px;
-      max-height: 320px;
+      width: 280px;
+      max-height: 350px;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-      z-index: 999;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.35);
+      z-index: 1000;
       flex-direction: column;
       overflow: hidden;
     }
@@ -1197,7 +1198,7 @@
     }
     .ms-search input {
       width: 100%;
-      padding: 6px 8px;
+      padding: 7px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 0.82rem;
@@ -1205,19 +1206,22 @@
       color: var(--fg);
       box-sizing: border-box;
     }
-    .ms-actions {
+    .ms-toolbar {
       display: flex;
-      gap: 6px;
-      padding: 6px 8px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
       border-bottom: 1px solid var(--border);
       font-size: 0.75rem;
     }
-    .ms-actions span {
+    .ms-toolbar .ms-links { display: flex; gap: 10px; }
+    .ms-toolbar .ms-links span {
       cursor: pointer;
       color: var(--nav);
       font-weight: 600;
     }
-    .ms-actions span:hover { text-decoration: underline; }
+    .ms-toolbar .ms-links span:hover { text-decoration: underline; }
+    .ms-toolbar .ms-count { color: var(--fg-muted); font-size: 0.72rem; }
     .ms-list {
       overflow-y: auto;
       flex: 1;
@@ -1227,28 +1231,34 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 10px;
+      padding: 6px 12px;
       cursor: pointer;
       font-size: 0.82rem;
       color: var(--fg);
     }
-    .ms-item:hover { background: var(--hover-bg, rgba(0,135,113,0.06)); }
+    .ms-item:hover { background: rgba(0,135,113,0.08); }
     .ms-item input[type="checkbox"] {
       accent-color: var(--nav);
       width: 15px;
       height: 15px;
       flex-shrink: 0;
     }
-    .ms-badge {
-      display: inline-block;
+    .ms-footer {
+      padding: 6px 8px;
+      border-top: 1px solid var(--border);
+    }
+    .ms-footer button {
+      width: 100%;
+      padding: 7px 0;
       background: var(--nav);
       color: #fff;
-      border-radius: 10px;
-      font-size: 0.7rem;
-      padding: 1px 7px;
-      margin-left: 6px;
-      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .ms-footer button:hover { opacity: 0.9; }
     .es-chip {
       display: inline-block;
       padding: 3px 10px;
@@ -1904,9 +1914,10 @@
             <div class="ms-wrap" id="ms-bucket">
               <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-bucket')">All Buckets</button>
               <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search…" oninput="filterMsItems('ms-bucket',this.value)"></div>
-                <div class="ms-actions"><span onclick="msSelectAll('ms-bucket')">Select All</span><span onclick="msClearAll('ms-bucket')">Clear</span></div>
+                <div class="ms-search"><input type="text" placeholder="Search buckets…" oninput="filterMsItems('ms-bucket',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-bucket');event.preventDefault()}"></div>
+                <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-bucket')">Select All</span><span onclick="msClearAll('ms-bucket')">Clear</span></div><span class="ms-count"></span></div>
                 <div class="ms-list"></div>
+                <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-bucket')">Done</button></div>
               </div>
             </div>
           </div>
@@ -1915,9 +1926,10 @@
             <div class="ms-wrap" id="ms-status">
               <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-status')">All Statuses</button>
               <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search…" oninput="filterMsItems('ms-status',this.value)"></div>
-                <div class="ms-actions"><span onclick="msSelectAll('ms-status')">Select All</span><span onclick="msClearAll('ms-status')">Clear</span></div>
+                <div class="ms-search"><input type="text" placeholder="Search statuses…" oninput="filterMsItems('ms-status',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-status');event.preventDefault()}"></div>
+                <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-status')">Select All</span><span onclick="msClearAll('ms-status')">Clear</span></div><span class="ms-count"></span></div>
                 <div class="ms-list"></div>
+                <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-status')">Done</button></div>
               </div>
             </div>
           </div>
@@ -1926,9 +1938,10 @@
             <div class="ms-wrap" id="ms-site">
               <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-site')">All Sites</button>
               <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search…" oninput="filterMsItems('ms-site',this.value)"></div>
-                <div class="ms-actions"><span onclick="msSelectAll('ms-site')">Select All</span><span onclick="msClearAll('ms-site')">Clear</span></div>
+                <div class="ms-search"><input type="text" placeholder="Search sites…" oninput="filterMsItems('ms-site',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-site');event.preventDefault()}"></div>
+                <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-site')">Select All</span><span onclick="msClearAll('ms-site')">Clear</span></div><span class="ms-count"></span></div>
                 <div class="ms-list"></div>
+                <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-site')">Done</button></div>
               </div>
             </div>
           </div>
@@ -1937,8 +1950,9 @@
             <div class="ms-wrap" id="ms-region">
               <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-region')">All Regions</button>
               <div class="ms-panel">
-                <div class="ms-actions"><span onclick="msSelectAll('ms-region')">Select All</span><span onclick="msClearAll('ms-region')">Clear</span></div>
+                <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-region')">Select All</span><span onclick="msClearAll('ms-region')">Clear</span></div><span class="ms-count"></span></div>
                 <div class="ms-list"></div>
+                <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-region')">Done</button></div>
               </div>
             </div>
           </div>
@@ -3537,12 +3551,13 @@
         var cb = document.createElement("input");
         cb.type = "checkbox";
         cb.value = val;
-        cb.addEventListener("change", function() { updateMsBtn(wrapId); });
+        cb.addEventListener("change", function() { updateMsBtn(wrapId); updateMsCount(wrapId); });
         label.appendChild(cb);
         label.appendChild(document.createTextNode(val || "(blank)"));
         list.appendChild(label);
       });
       updateMsBtn(wrapId);
+      updateMsCount(wrapId);
     }
 
     function toggleMsPanel(wrapId) {
@@ -3550,18 +3565,46 @@
       var panel = wrap.querySelector(".ms-panel");
       var isOpen = panel.classList.contains("open");
       // Close all panels first
-      document.querySelectorAll(".ms-panel.open").forEach(function(p) { p.classList.remove("open"); });
-      if (!isOpen) panel.classList.add("open");
+      closeAllMsPanels();
+      if (!isOpen) {
+        panel.classList.add("open");
+        wrap.classList.add("ms-open");
+        var searchInput = panel.querySelector(".ms-search input");
+        if (searchInput) setTimeout(function() { searchInput.focus(); }, 50);
+      }
+    }
+
+    function closeMsPanel(wrapId) {
+      var wrap = document.getElementById(wrapId);
+      var panel = wrap.querySelector(".ms-panel");
+      panel.classList.remove("open");
+      wrap.classList.remove("ms-open");
+      // Clear search
+      var searchInput = panel.querySelector(".ms-search input");
+      if (searchInput) { searchInput.value = ""; filterMsItems(wrapId, ""); }
+      updateMsBtn(wrapId);
+    }
+
+    function closeAllMsPanels() {
+      document.querySelectorAll(".ms-wrap").forEach(function(w) {
+        w.classList.remove("ms-open");
+        var p = w.querySelector(".ms-panel");
+        if (p) p.classList.remove("open");
+      });
     }
 
     function filterMsItems(wrapId, query) {
       var wrap = document.getElementById(wrapId);
       var items = wrap.querySelectorAll(".ms-item");
       var q = query.toLowerCase();
+      var visible = 0;
       items.forEach(function(item) {
         var val = item.getAttribute("data-val").toLowerCase();
-        item.style.display = val.indexOf(q) !== -1 ? "" : "none";
+        var show = val.indexOf(q) !== -1;
+        item.style.display = show ? "" : "none";
+        if (show) visible++;
       });
+      updateMsCount(wrapId);
     }
 
     function msSelectAll(wrapId) {
@@ -3572,12 +3615,23 @@
         }
       });
       updateMsBtn(wrapId);
+      updateMsCount(wrapId);
     }
 
     function msClearAll(wrapId) {
       var wrap = document.getElementById(wrapId);
       wrap.querySelectorAll(".ms-item input").forEach(function(cb) { cb.checked = false; });
       updateMsBtn(wrapId);
+      updateMsCount(wrapId);
+    }
+
+    function updateMsCount(wrapId) {
+      var wrap = document.getElementById(wrapId);
+      var countEl = wrap.querySelector(".ms-count");
+      if (!countEl) return;
+      var checked = wrap.querySelectorAll(".ms-item input:checked").length;
+      var total = wrap._allItems ? wrap._allItems.length : 0;
+      countEl.textContent = checked > 0 ? checked + " of " + total : total + " items";
     }
 
     function updateMsBtn(wrapId) {
@@ -3587,17 +3641,13 @@
       var total = wrap._allItems ? wrap._allItems.length : 0;
       var placeholder = wrap._placeholder || "All";
 
-      // Remove old badge
-      var oldBadge = btn.querySelector(".ms-badge");
-      if (oldBadge) oldBadge.remove();
-
       if (checked.length === 0 || checked.length === total) {
-        btn.childNodes[0].textContent = placeholder;
+        btn.textContent = placeholder;
       } else if (checked.length === 1) {
         var val = checked[0].value || "(blank)";
-        btn.childNodes[0].textContent = val.length > 22 ? val.substring(0, 20) + "…" : val;
+        btn.textContent = val.length > 24 ? val.substring(0, 22) + "…" : val;
       } else {
-        btn.childNodes[0].textContent = checked.length + " selected";
+        btn.textContent = checked.length + " selected";
       }
     }
 
@@ -3614,8 +3664,13 @@
     // Close panels on outside click
     document.addEventListener("click", function(e) {
       if (!e.target.closest(".ms-wrap")) {
-        document.querySelectorAll(".ms-panel.open").forEach(function(p) { p.classList.remove("open"); });
+        closeAllMsPanels();
       }
+    });
+
+    // Close panels on Escape
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeAllMsPanels();
     });
 
     function applyExceptionFilter(mode) {
