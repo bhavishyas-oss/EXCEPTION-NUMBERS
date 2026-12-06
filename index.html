@@ -1147,6 +1147,108 @@
       border-top: 1px solid var(--border);
     }
     .es-download-row .field-group { flex: 1; min-width: 180px; }
+    /* Multi-select dropdown */
+    .ms-wrap { position: relative; }
+    .ms-btn {
+      width: 100%;
+      padding: 8px 32px 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.85rem;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      appearance: none;
+      position: relative;
+    }
+    .ms-btn::after {
+      content: "▾";
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .ms-btn:hover { border-color: var(--nav); }
+    .ms-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      width: 260px;
+      max-height: 320px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      z-index: 999;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ms-panel.open { display: flex; }
+    .ms-search {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ms-search input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      background: var(--bg);
+      color: var(--fg);
+      box-sizing: border-box;
+    }
+    .ms-actions {
+      display: flex;
+      gap: 6px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem;
+    }
+    .ms-actions span {
+      cursor: pointer;
+      color: var(--nav);
+      font-weight: 600;
+    }
+    .ms-actions span:hover { text-decoration: underline; }
+    .ms-list {
+      overflow-y: auto;
+      flex: 1;
+      padding: 4px 0;
+    }
+    .ms-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--fg);
+    }
+    .ms-item:hover { background: var(--hover-bg, rgba(0,135,113,0.06)); }
+    .ms-item input[type="checkbox"] {
+      accent-color: var(--nav);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .ms-badge {
+      display: inline-block;
+      background: var(--nav);
+      color: #fff;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      padding: 1px 7px;
+      margin-left: 6px;
+      font-weight: 700;
+    }
     .es-chip {
       display: inline-block;
       padding: 3px 10px;
@@ -1799,19 +1901,46 @@
         <div class="es-download-row" style="border-top:none;padding-top:0;margin-top:8px">
           <div class="field-group">
             <label class="field-label">Moved to GA (Bucket)</label>
-            <select id="es-fl-bucket"><option value="">All Buckets</option></select>
+            <div class="ms-wrap" id="ms-bucket">
+              <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-bucket')">All Buckets</button>
+              <div class="ms-panel">
+                <div class="ms-search"><input type="text" placeholder="Search…" oninput="filterMsItems('ms-bucket',this.value)"></div>
+                <div class="ms-actions"><span onclick="msSelectAll('ms-bucket')">Select All</span><span onclick="msClearAll('ms-bucket')">Clear</span></div>
+                <div class="ms-list"></div>
+              </div>
+            </div>
           </div>
           <div class="field-group">
             <label class="field-label">EXP Status</label>
-            <select id="es-fl-status"><option value="">All Statuses</option></select>
+            <div class="ms-wrap" id="ms-status">
+              <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-status')">All Statuses</button>
+              <div class="ms-panel">
+                <div class="ms-search"><input type="text" placeholder="Search…" oninput="filterMsItems('ms-status',this.value)"></div>
+                <div class="ms-actions"><span onclick="msSelectAll('ms-status')">Select All</span><span onclick="msClearAll('ms-status')">Clear</span></div>
+                <div class="ms-list"></div>
+              </div>
+            </div>
           </div>
           <div class="field-group">
             <label class="field-label">DC / Site</label>
-            <select id="es-fl-site"><option value="">All Sites</option></select>
+            <div class="ms-wrap" id="ms-site">
+              <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-site')">All Sites</button>
+              <div class="ms-panel">
+                <div class="ms-search"><input type="text" placeholder="Search…" oninput="filterMsItems('ms-site',this.value)"></div>
+                <div class="ms-actions"><span onclick="msSelectAll('ms-site')">Select All</span><span onclick="msClearAll('ms-site')">Clear</span></div>
+                <div class="ms-list"></div>
+              </div>
+            </div>
           </div>
           <div class="field-group">
             <label class="field-label">Region</label>
-            <select id="es-fl-region" onchange="filterFlSites()"><option value="">All Regions</option></select>
+            <div class="ms-wrap" id="ms-region">
+              <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-region')">All Regions</button>
+              <div class="ms-panel">
+                <div class="ms-actions"><span onclick="msSelectAll('ms-region')">Select All</span><span onclick="msClearAll('ms-region')">Clear</span></div>
+                <div class="ms-list"></div>
+              </div>
+            </div>
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
@@ -3364,30 +3493,11 @@
           regionSelect.innerHTML += '<option value="' + r + '">' + r + '</option>';
         });
 
-        // Populate filter dropdowns
-        var flBucket = document.getElementById("es-fl-bucket");
-        flBucket.innerHTML = '<option value="">All Buckets</option>';
-        esBucketList.forEach(function(b) {
-          flBucket.innerHTML += '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + '</option>';
-        });
-
-        var flStatus = document.getElementById("es-fl-status");
-        flStatus.innerHTML = '<option value="">All Statuses</option>';
-        esStatusList.forEach(function(s) {
-          flStatus.innerHTML += '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>';
-        });
-
-        var flSite = document.getElementById("es-fl-site");
-        flSite.innerHTML = '<option value="">All Sites</option>';
-        esSiteList.forEach(function(s) {
-          flSite.innerHTML += '<option value="' + s + '">' + s + '</option>';
-        });
-
-        var flRegion = document.getElementById("es-fl-region");
-        flRegion.innerHTML = '<option value="">All Regions</option>';
-        regionList.forEach(function(r) {
-          flRegion.innerHTML += '<option value="' + r + '">' + r + '</option>';
-        });
+        // Populate multi-select filter dropdowns
+        populateMs("ms-bucket", esBucketList, "All Buckets");
+        populateMs("ms-status", esStatusList, "All Statuses");
+        populateMs("ms-site", esSiteList, "All Sites");
+        populateMs("ms-region", regionList, "All Regions");
 
         // Update upload zone text
         var zone = document.getElementById("es-upload-zone");
@@ -3413,28 +3523,110 @@
       });
     }
 
-    function filterFlSites() {
-      var region = document.getElementById("es-fl-region").value;
-      var flSite = document.getElementById("es-fl-site");
-      flSite.innerHTML = '<option value="">All Sites</option>';
-      var filtered = esSiteList.filter(function(s) {
-        if (!region) return true;
-        return esRegionMap[s] === region;
+    // ── Multi-select dropdown helpers ──
+    function populateMs(wrapId, items, placeholder) {
+      var wrap = document.getElementById(wrapId);
+      var list = wrap.querySelector(".ms-list");
+      wrap._allItems = items;
+      wrap._placeholder = placeholder;
+      list.innerHTML = "";
+      items.forEach(function(val) {
+        var label = document.createElement("label");
+        label.className = "ms-item";
+        label.setAttribute("data-val", val);
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = val;
+        cb.addEventListener("change", function() { updateMsBtn(wrapId); });
+        label.appendChild(cb);
+        label.appendChild(document.createTextNode(val || "(blank)"));
+        list.appendChild(label);
       });
-      filtered.forEach(function(s) {
-        flSite.innerHTML += '<option value="' + s + '">' + s + '</option>';
+      updateMsBtn(wrapId);
+    }
+
+    function toggleMsPanel(wrapId) {
+      var wrap = document.getElementById(wrapId);
+      var panel = wrap.querySelector(".ms-panel");
+      var isOpen = panel.classList.contains("open");
+      // Close all panels first
+      document.querySelectorAll(".ms-panel.open").forEach(function(p) { p.classList.remove("open"); });
+      if (!isOpen) panel.classList.add("open");
+    }
+
+    function filterMsItems(wrapId, query) {
+      var wrap = document.getElementById(wrapId);
+      var items = wrap.querySelectorAll(".ms-item");
+      var q = query.toLowerCase();
+      items.forEach(function(item) {
+        var val = item.getAttribute("data-val").toLowerCase();
+        item.style.display = val.indexOf(q) !== -1 ? "" : "none";
       });
     }
+
+    function msSelectAll(wrapId) {
+      var wrap = document.getElementById(wrapId);
+      wrap.querySelectorAll(".ms-item").forEach(function(item) {
+        if (item.style.display !== "none") {
+          item.querySelector("input").checked = true;
+        }
+      });
+      updateMsBtn(wrapId);
+    }
+
+    function msClearAll(wrapId) {
+      var wrap = document.getElementById(wrapId);
+      wrap.querySelectorAll(".ms-item input").forEach(function(cb) { cb.checked = false; });
+      updateMsBtn(wrapId);
+    }
+
+    function updateMsBtn(wrapId) {
+      var wrap = document.getElementById(wrapId);
+      var btn = wrap.querySelector(".ms-btn");
+      var checked = wrap.querySelectorAll(".ms-item input:checked");
+      var total = wrap._allItems ? wrap._allItems.length : 0;
+      var placeholder = wrap._placeholder || "All";
+
+      // Remove old badge
+      var oldBadge = btn.querySelector(".ms-badge");
+      if (oldBadge) oldBadge.remove();
+
+      if (checked.length === 0 || checked.length === total) {
+        btn.childNodes[0].textContent = placeholder;
+      } else if (checked.length === 1) {
+        var val = checked[0].value || "(blank)";
+        btn.childNodes[0].textContent = val.length > 22 ? val.substring(0, 20) + "…" : val;
+      } else {
+        btn.childNodes[0].textContent = checked.length + " selected";
+      }
+    }
+
+    function getMsSelected(wrapId) {
+      var wrap = document.getElementById(wrapId);
+      var checked = wrap.querySelectorAll(".ms-item input:checked");
+      var total = wrap._allItems ? wrap._allItems.length : 0;
+      if (checked.length === 0 || checked.length === total) return null; // means "all"
+      var vals = new Set();
+      checked.forEach(function(cb) { vals.add(cb.value); });
+      return vals;
+    }
+
+    // Close panels on outside click
+    document.addEventListener("click", function(e) {
+      if (!e.target.closest(".ms-wrap")) {
+        document.querySelectorAll(".ms-panel.open").forEach(function(p) { p.classList.remove("open"); });
+      }
+    });
 
     function applyExceptionFilter(mode) {
       if (!esLoaded) { showToast("Upload a collated ZIP file first", true); return; }
 
-      var selBucket = document.getElementById("es-fl-bucket").value;
-      var selStatus = document.getElementById("es-fl-status").value;
-      var selSite = document.getElementById("es-fl-site").value;
-      var selRegion = document.getElementById("es-fl-region").value;
+      var selBuckets = getMsSelected("ms-bucket");
+      var selStatuses = getMsSelected("ms-status");
+      var selSites = getMsSelected("ms-site");
+      var selRegions = getMsSelected("ms-region");
 
-      if (!selBucket && !selStatus && !selSite && !selRegion) {
+      if (!selBuckets && !selStatuses && !selSites && !selRegions) {
         showToast("Select at least one filter", true);
         return;
       }
@@ -3451,10 +3643,10 @@
           var status = (row["EXP STATUS"] || "").trim();
           var region = DC_REGION_MAP[dc] || "Unknown";
 
-          if (selBucket && bucket !== selBucket) continue;
-          if (selStatus && status !== selStatus) continue;
-          if (selSite && dc !== selSite) continue;
-          if (selRegion && region !== selRegion) continue;
+          if (selBuckets && !selBuckets.has(bucket)) continue;
+          if (selStatuses && !selStatuses.has(status)) continue;
+          if (selSites && !selSites.has(dc)) continue;
+          if (selRegions && !selRegions.has(region)) continue;
 
           results.push(row);
         }
@@ -3468,7 +3660,6 @@
           countEl.textContent = "0 rows matched";
           return;
         }
-        // Build CSV
         var csvHeaders = ES_HEADERS;
         var lines = [csvHeaders.join(",")];
         results.forEach(function(row) {
@@ -3482,8 +3673,7 @@
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url;
-        var label = (selBucket || "all-buckets") + "_" + (selStatus || "all-status");
-        a.download = "filtered_" + label.replace(/\s+/g, "_") + ".csv";
+        a.download = "filtered_exception_data.csv";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
