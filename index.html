@@ -1176,6 +1176,14 @@
       opacity: 0.5;
     }
     .ms-btn:hover { border-color: var(--nav); }
+    .ms-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 998;
+    }
+    .ms-backdrop.open { display: block; }
     .ms-panel {
       display: none;
       position: absolute;
@@ -1904,6 +1912,9 @@
         </div>
       </div>
 
+      <!-- Backdrop for multi-select panels -->
+      <div class="ms-backdrop" id="ms-backdrop" onclick="closeAllMsPanels()"></div>
+
       <!-- Filter & Download -->
       <div id="es-filter-section" style="display:none;margin-top:24px">
         <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:4px">Filter &amp; Download</h3>
@@ -1914,7 +1925,7 @@
             <div class="ms-wrap" id="ms-bucket">
               <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-bucket')">All Buckets</button>
               <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search buckets…" oninput="filterMsItems('ms-bucket',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-bucket');event.preventDefault()}"></div>
+                <div class="ms-search"><input type="text" placeholder="Search buckets…" oninput="filterMsItems('ms-bucket',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-bucket');applyExceptionFilter('preview');event.preventDefault()}"></div>
                 <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-bucket')">Select All</span><span onclick="msClearAll('ms-bucket')">Clear</span></div><span class="ms-count"></span></div>
                 <div class="ms-list"></div>
                 <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-bucket')">Done</button></div>
@@ -1926,7 +1937,7 @@
             <div class="ms-wrap" id="ms-status">
               <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-status')">All Statuses</button>
               <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search statuses…" oninput="filterMsItems('ms-status',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-status');event.preventDefault()}"></div>
+                <div class="ms-search"><input type="text" placeholder="Search statuses…" oninput="filterMsItems('ms-status',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-status');applyExceptionFilter('preview');event.preventDefault()}"></div>
                 <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-status')">Select All</span><span onclick="msClearAll('ms-status')">Clear</span></div><span class="ms-count"></span></div>
                 <div class="ms-list"></div>
                 <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-status')">Done</button></div>
@@ -1938,7 +1949,7 @@
             <div class="ms-wrap" id="ms-site">
               <button type="button" class="ms-btn" onclick="toggleMsPanel('ms-site')">All Sites</button>
               <div class="ms-panel">
-                <div class="ms-search"><input type="text" placeholder="Search sites…" oninput="filterMsItems('ms-site',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-site');event.preventDefault()}"></div>
+                <div class="ms-search"><input type="text" placeholder="Search sites…" oninput="filterMsItems('ms-site',this.value)" onkeydown="if(event.key==='Enter'){closeMsPanel('ms-site');applyExceptionFilter('preview');event.preventDefault()}"></div>
                 <div class="ms-toolbar"><div class="ms-links"><span onclick="msSelectAll('ms-site')">Select All</span><span onclick="msClearAll('ms-site')">Clear</span></div><span class="ms-count"></span></div>
                 <div class="ms-list"></div>
                 <div class="ms-footer"><button type="button" onclick="closeMsPanel('ms-site')">Done</button></div>
@@ -3564,11 +3575,11 @@
       var wrap = document.getElementById(wrapId);
       var panel = wrap.querySelector(".ms-panel");
       var isOpen = panel.classList.contains("open");
-      // Close all panels first
       closeAllMsPanels();
       if (!isOpen) {
         panel.classList.add("open");
         wrap.classList.add("ms-open");
+        document.getElementById("ms-backdrop").classList.add("open");
         var searchInput = panel.querySelector(".ms-search input");
         if (searchInput) setTimeout(function() { searchInput.focus(); }, 50);
       }
@@ -3579,7 +3590,7 @@
       var panel = wrap.querySelector(".ms-panel");
       panel.classList.remove("open");
       wrap.classList.remove("ms-open");
-      // Clear search
+      document.getElementById("ms-backdrop").classList.remove("open");
       var searchInput = panel.querySelector(".ms-search input");
       if (searchInput) { searchInput.value = ""; filterMsItems(wrapId, ""); }
       updateMsBtn(wrapId);
@@ -3591,6 +3602,7 @@
         var p = w.querySelector(".ms-panel");
         if (p) p.classList.remove("open");
       });
+      document.getElementById("ms-backdrop").classList.remove("open");
     }
 
     function filterMsItems(wrapId, query) {
